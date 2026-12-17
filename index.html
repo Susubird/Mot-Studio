@@ -116,13 +116,17 @@
       background: #e8dfd1; margin-bottom: 12px; border-radius: 10px;
     }
     .price { font-weight: 800; color: var(--terracotta); font-size: 1.1rem; margin: 4px 0 8px; }
-    .selectors { display: grid; gap: 8px; margin: 12px 0; }
-    .selectors label { font-size: 0.78rem; font-weight: 700; display: block; margin-bottom: 3px; }
-    .selectors select {
-      width: 100%; padding: 8px 10px; border-radius: 8px;
-      border: 1px solid rgba(38, 52, 74, 0.25);
+    .option-group { margin: 10px 0; }
+    .option-label { font-size: 0.76rem; font-weight: 700; display: block; margin-bottom: 5px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn {
+      cursor: pointer; border: 1.5px solid rgba(38, 52, 74, 0.25);
       background: var(--ivory); color: var(--navy);
-      font-family: inherit; font-size: 0.88rem; font-weight: 600;
+      font-family: inherit; font-size: 0.78rem; font-weight: 700;
+      padding: 5px 10px; border-radius: 7px; transition: all 0.15s ease;
+    }
+    .chip-btn.active {
+      background: var(--navy); color: var(--white); border-color: var(--navy);
     }
 
     /* CALCULATOR */
@@ -171,6 +175,7 @@
     .field input, .field select {
       width: 100%; padding: 11px 12px; border-radius: 8px;
       border: 1px solid rgba(38, 52, 74, 0.25); font-family: inherit; font-size: 0.95rem;
+      background: var(--white); color: var(--navy);
     }
     .checkbox-row { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 18px; font-size: 0.86rem; }
     .checkbox-row input { width: auto; margin-top: 4px; }
@@ -213,7 +218,6 @@
     </div>
   </div>
   <div class="hero-img-wrap">
-    <!-- Uses hero.png if present; falls back cleanly to Street Fit Bundle.PNG -->
     <img
       src="hero.png"
       alt="Mốt Studio Singapore street lookbook"
@@ -242,11 +246,11 @@
   </div>
 </section>
 
-<!-- 3. PRODUCTS WITH SIZE & COLOUR SELECTORS -->
+<!-- 3. PRODUCTS WITH CLICKABLE SIZE & COLOUR OPTIONS -->
 <section id="drops">
   <span class="eyebrow">Pre-Order Catalogue (SGD)</span>
   <h2>Pick Your Fit, Size & Colour</h2>
-  <p class="lead">Choose your preferred size and colour below, then tap Select for Pre-Order to carry it straight into the drop sign-up form.</p>
+  <p class="lead">Tap a size and colour option below, then click Select for Pre-Order to autofill the sign-up form.</p>
 
   <div class="products-grid" id="productGrid"></div>
 </section>
@@ -331,11 +335,11 @@
       <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
         <div class="field">
           <label for="custSize">Size</label>
-          <input type="text" id="custSize" readonly placeholder="Select above" />
+          <select id="custSize"></select>
         </div>
         <div class="field">
           <label for="custColour">Colour</label>
-          <input type="text" id="custColour" readonly placeholder="Select above" />
+          <select id="custColour"></select>
         </div>
         <div class="field">
           <label for="custQty">Quantity</label>
@@ -363,7 +367,6 @@
 <script>
   const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzPvAFHmNw90TSCizjzl1D6D4UtV3BjANsxq4LmTx6s-oubP-u7z-TbWhZ4vt8MqXS__A/exec';
 
-  // Exact filenames matching your GitHub repo (case-sensitive!)
   const products = [
     {
       id: 'saigon-tee',
@@ -412,9 +415,25 @@
     }
   ];
 
-  // Render product cards with Size & Colour selectors
+  const cardChoice = {};
+  products.forEach(p => {
+    cardChoice[p.id] = { size: p.sizes[0], colour: p.colours[0] };
+  });
+
   const grid = document.getElementById('productGrid');
   const itemSelect = document.getElementById('custItem');
+  const sizeSelect = document.getElementById('custSize');
+  const colourSelect = document.getElementById('custColour');
+
+  function populateFormOptions(productName, chosenSize, chosenColour) {
+    const prod = products.find(p => p.name === productName) || products[0];
+    sizeSelect.innerHTML = prod.sizes.map(s => `<option value="${s}">${s}</option>`).join('');
+    colourSelect.innerHTML = prod.colours.map(c => `<option value="${c}">${c}</option>`).join('');
+    sizeSelect.value = chosenSize && prod.sizes.includes(chosenSize) ? chosenSize : prod.sizes[0];
+    colourSelect.value = chosenColour && prod.colours.includes(chosenColour) ? chosenColour : prod.colours[0];
+    document.getElementById('selectedBanner').textContent =
+      `Selected: ${prod.name} · Size: ${sizeSelect.value} · Colour: ${colourSelect.value} · S$${prod.price} (No upfront payment)`;
+  }
 
   products.forEach((p) => {
     const opt = document.createElement('option');
@@ -430,39 +449,58 @@
         <h3>${p.name}</h3>
         <div class="price">S$${p.price}</div>
         <p style="font-size:0.88rem; opacity:0.88;">${p.desc}</p>
-        <div class="selectors">
-          <div>
-            <label for="size-${p.id}">Size</label>
-            <select id="size-${p.id}">
-              ${p.sizes.map(s => `<option value="${s}">${s}</option>`).join('')}
-            </select>
+
+        <div class="option-group">
+          <span class="option-label">Size</span>
+          <div class="chip-row" id="sizes-${p.id}">
+            ${p.sizes.map((s, idx) =>
+              `<button type="button" class="chip-btn ${idx === 0 ? 'active' : ''}" onclick="chooseOption('${p.id}','size','${s}',this)">${s}</button>`
+            ).join('')}
           </div>
-          <div>
-            <label for="colour-${p.id}">Colour</label>
-            <select id="colour-${p.id}">
-              ${p.colours.map(c => `<option value="${c}">${c}</option>`).join('')}
-            </select>
+        </div>
+
+        <div class="option-group">
+          <span class="option-label">Colour</span>
+          <div class="chip-row" id="colours-${p.id}">
+            ${p.colours.map((c, idx) =>
+              `<button type="button" class="chip-btn ${idx === 0 ? 'active' : ''}" onclick="chooseOption('${p.id}','colour','${c}',this)">${c}</button>`
+            ).join('')}
           </div>
         </div>
       </div>
-      <button type="button" class="btn btn-navy" onclick="selectProduct('${p.id}')">Select for Pre-Order</button>
+      <button type="button" class="btn btn-navy" style="margin-top:10px;" onclick="selectProduct('${p.id}')">Select for Pre-Order</button>
     `;
     grid.appendChild(card);
   });
 
+  function chooseOption(id, type, val, btn) {
+    cardChoice[id][type] = val;
+    const groupId = type === 'size' ? `sizes-${id}` : `colours-${id}`;
+    document.querySelectorAll(`#${groupId} .chip-btn`).forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
   function selectProduct(id) {
     const p = products.find(item => item.id === id);
-    const size = document.getElementById(`size-${id}`).value;
-    const colour = document.getElementById(`colour-${id}`).value;
-
     itemSelect.value = p.name;
-    document.getElementById('custSize').value = size;
-    document.getElementById('custColour').value = colour;
-    document.getElementById('selectedBanner').textContent =
-      `Selected: ${p.name} · Size: ${size} · Colour: ${colour} · S$${p.price} (No upfront payment)`;
-
+    populateFormOptions(p.name, cardChoice[id].size, cardChoice[id].colour);
     document.getElementById('signup').scrollIntoView({ behavior: 'smooth' });
   }
+
+  itemSelect.addEventListener('change', () => {
+    populateFormOptions(itemSelect.value);
+  });
+
+  [sizeSelect, colourSelect].forEach(el => {
+    el.addEventListener('change', () => {
+      const prod = products.find(p => p.name === itemSelect.value) || products[0];
+      document.getElementById('selectedBanner').textContent =
+        `Selected: ${prod.name} · Size: ${sizeSelect.value} · Colour: ${colourSelect.value} · S$${prod.price} (No upfront payment)`;
+    });
+  });
+
+  // Initialize default selection
+  populateFormOptions(products[0].name, products[0].sizes[0], products[0].colours[0]);
 
   // Impact Calculator
   const batchInput = document.getElementById('batchInput');
@@ -484,8 +522,8 @@
       name: document.getElementById('custName').value.trim(),
       email: document.getElementById('custEmail').value.trim(),
       item: itemSelect.value,
-      size: document.getElementById('custSize').value || 'Not specified',
-      colour: document.getElementById('custColour').value || 'Not specified',
+      size: sizeSelect.value || 'Not specified',
+      colour: colourSelect.value || 'Not specified',
       price: selectedProduct ? `S$${selectedProduct.price}` : '',
       quantity: document.getElementById('custQty').value,
       pdpa: document.getElementById('pdpaCheck').checked
@@ -505,6 +543,7 @@
       status.className = 'status-msg status-ok';
       status.textContent = '✓ Saved! Your pre-order interest has been recorded in Mot_Studio_Preorders.';
       e.target.reset();
+      populateFormOptions(products[0].name, products[0].sizes[0], products[0].colours[0]);
     } catch (err) {
       status.className = 'status-msg status-err';
       status.textContent = 'Could not submit right now. Please try again or email hello@motstudio.sg.';
