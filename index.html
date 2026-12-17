@@ -481,7 +481,7 @@
     const btn = document.getElementById('submitBtn');
     const selectedProduct = products.find(p => p.name === itemSelect.value);
 
-    if (GOOGLE_SCRIPT_URL === 'PASTE_YOUR_WEB_APP_URL_HERE') {
+    if (GOOGLE_SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbzPvAFHmNw90TSCizjzl1D6D4UtV3BjANsxq4LmTx6s-oubP-u7z-TbWhZ4vt8MqXS__A/exec') {
       status.className = 'status-msg status-err';
       status.textContent = 'Please paste your Google Apps Script Web App URL into GOOGLE_SCRIPT_URL first.';
       return;
@@ -503,7 +503,7 @@
     status.textContent = '';
 
     try {
-      await fetch(https://script.google.com/macros/s/AKfycbzPvAFHmNw90TSCizjzl1D6D4UtV3BjANsxq4LmTx6s-oubP-u7z-TbWhZ4vt8MqXS__A/exec, {
+      await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
