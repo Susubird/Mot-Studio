@@ -77,9 +77,7 @@
       padding: 12px 20px; border-radius: 6px; font-weight: 700; font-size: 0.88rem;
       display: inline-flex; align-items: center; gap: 8px; font-family: inherit;
     }
-    .btn-dark:disabled {
-      opacity: 0.55; cursor: not-allowed;
-    }
+    .btn-dark:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-outline {
       background: transparent; color: var(--navy);
       border: 1px solid rgba(30, 45, 70, 0.3); border-radius: 6px;
@@ -92,22 +90,58 @@
     }
     .hero-frame img { width: 100%; height: 340px; object-fit: cover; border-radius: 8px; }
 
-    /* MISSION */
+    /* EXPANDED MISSION SECTION */
+    .mission-panel {
+      background: var(--navy); color: var(--white);
+      border: 2px solid var(--navy); border-radius: 14px;
+      padding: 32px; box-shadow: 8px 8px 0 var(--terracotta);
+      margin-top: 44px;
+    }
+    .mission-top {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .mission-tag {
+      display: inline-block; background: var(--terracotta); color: var(--white);
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em;
+      padding: 4px 10px; border-radius: 4px; margin-bottom: 8px;
+    }
+    .mission-title { font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.12; }
+    .mission-lead { max-width: 540px; font-size: 0.92rem; opacity: 0.9; }
+    .pillars-4 {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin-bottom: 20px;
+    }
+    .pillar-card {
+      background: var(--bg); color: var(--navy);
+      border: 2px solid var(--white); border-radius: 10px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .pillar-num {
+      display: inline-block; background: var(--navy); color: var(--white);
+      font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 4px;
+      width: fit-content; margin-bottom: 10px;
+    }
+    .pillar-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+    .pillar-card p { font-size: 0.83rem; opacity: 0.88; margin-bottom: 12px; }
+    .pillar-foot {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.07em;
+      color: var(--terracotta); text-transform: uppercase;
+    }
     .mission-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-      padding: 36px 0; border-bottom: 1px solid rgba(30, 45, 70, 0.1);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
     }
     .mission-box {
-      background: var(--white); border: 1.5px solid var(--navy); border-radius: 10px;
-      padding: 18px; box-shadow: 5px 5px 0 var(--navy);
+      background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px; padding: 16px 18px;
     }
-    .mission-box h3 { font-size: 0.95rem; margin-bottom: 6px; }
-    .mission-box p { font-size: 0.85rem; opacity: 0.85; }
+    .mission-box h3 { font-size: 0.95rem; color: #F4C0A8; margin-bottom: 4px; }
+    .mission-box p { font-size: 0.84rem; opacity: 0.9; }
 
     /* CATALOGUE HEADER */
     .cat-header {
       display: flex; justify-content: space-between; align-items: flex-end;
-      gap: 24px; margin-top: 44px; margin-bottom: 26px; flex-wrap: wrap;
+      gap: 24px; margin-top: 56px; margin-bottom: 26px; flex-wrap: wrap;
     }
     .cat-tag {
       display: inline-block; background: var(--navy); color: var(--white);
@@ -254,8 +288,8 @@
       border-top: 1px solid rgba(30, 45, 70, 0.14); font-size: 0.82rem; opacity: 0.85;
     }
 
-@media (max-width: 900px) {
-      .hero, .mission-strip, .grid-3, .row-2, .calc-grid, .f-3 { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .hero, .pillars-4, .mission-strip, .grid-3, .row-2, .calc-grid, .f-3 { grid-template-columns: 1fr; }
       .nav-inner { flex-wrap: wrap; gap: 10px; }
       nav {
         display: flex;
@@ -309,19 +343,66 @@
     </div>
   </section>
 
-  <!-- MISSION -->
-  <section id="mission" class="mission-strip">
-    <div class="mission-box">
-      <h3>2–3d Stock / 10–14d Pre-Order</h3>
-      <p>Small-batch production tailored for Singapore's humid weather without excess unsold stock.</p>
+  <!-- EXPANDED MISSION -->
+  <section id="mission" class="mission-panel">
+    <div class="mission-top">
+      <div>
+        <div class="mission-tag">ABOUT MỐT STUDIO</div>
+        <h2 class="mission-title">In Vietnamese, “mốt” means fashion, style, or trend.</h2>
+      </div>
+      <p class="mission-lead">
+        Mốt Studio bridges Vietnamese cultural motifs with Singapore street culture—crafting breathable, small-batch streetwear built for 32°C humidity without excess unsold stock.
+      </p>
     </div>
-    <div class="mission-box">
-      <h3>Free SG Courier S$60+</h3>
-      <p>S$4.00 flat courier under S$60, shipping in recyclable mailers.</p>
+
+    <div class="pillars-4">
+      <div class="pillar-card">
+        <div>
+          <span class="pillar-num">01</span>
+          <h3>Vietnamese Motifs</h3>
+          <p>Lacquer-inspired back prints, embroidered lotus details, terracotta accent stitching, and wave pocket embroidery.</p>
+        </div>
+        <div class="pillar-foot">Heritage Craft</div>
+      </div>
+      <div class="pillar-card">
+        <div>
+          <span class="pillar-num">02</span>
+          <h3>Warm-Weather Comfort</h3>
+          <p>210–220 gsm combed cotton tees, 280 gsm breathable French terry, and 11 oz washed denim for tropical days.</p>
+        </div>
+        <div class="pillar-foot">SG Climate Tailored</div>
+      </div>
+      <div class="pillar-card">
+        <div>
+          <span class="pillar-num">03</span>
+          <h3>Hybrid Pre-Order</h3>
+          <p>Small ready-stock drops paired with 10–14 day pre-order batches to cut deadstock before cutting fabric.</p>
+        </div>
+        <div class="pillar-foot">Zero Deadstock</div>
+      </div>
+      <div class="pillar-card">
+        <div>
+          <span class="pillar-num">04</span>
+          <h3>Recyclable Mailers</h3>
+          <p>Plastic-free, recyclable shipping mailers across Singapore—paired with clear pricing and student perks.</p>
+        </div>
+        <div class="pillar-foot">Low-Waste Delivery</div>
+      </div>
     </div>
-    <div class="mission-box">
-      <h3>10% Off SG Students</h3>
-      <p>Eligible on single pieces with student verification (excludes bundles).</p>
+
+    <div class="mission-strip">
+      <div class="mission-box">
+        <h3>2–3d Stock / 10–14d Pre-Order</h3>
+        <p>Small-batch production tailored for Singapore's humid weather without excess unsold stock.</p>
+      </div>
+      <div class="mission-box">
+        <h3>Free SG Courier S$60+</h3>
+        <p>S$4.00 flat courier under S$60, shipping in recyclable mailers.</p>
+      </div>
+      <div class="mission-box">
+        <h3>10% Off SG Students</h3>
+        <p>Eligible on single pieces with student verification (excludes bundles).</p>
+      </div>
     </div>
   </section>
 
