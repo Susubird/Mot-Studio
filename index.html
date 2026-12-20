@@ -256,7 +256,18 @@
 
     @media (max-width: 900px) {
       .hero, .mission-strip, .grid-3, .row-2, .calc-grid, .f-3 { grid-template-columns: 1fr; }
-      nav { display: none; }
+      nav {@media (max-width: 900px) {
+  .hero, .mission-strip, .grid-3, .row-2, .calc-grid, .f-3 { grid-template-columns: 1fr; }
+  .nav-inner { flex-wrap: wrap; gap: 10px; }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 0.72rem;
+    width: 100%;
+  }
+  .nav-cta { padding: 6px 10px; }
+}}
     }
   </style>
 </head>
