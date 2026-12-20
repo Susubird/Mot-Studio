@@ -1,1176 +1,710 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mốt Studio — Inspired by Vietnam. Made for the streets.</title>
-  <meta
-    name="description"
-    content="Mốt Studio is a Singapore-based streetwear startup offering lightweight Vietnamese-inspired tees, hoodies, jeans, and bundles with small-batch pre-orders and 100% recyclable packaging."
-  />
-  <meta property="og:title" content="Mốt Studio — Inspired by Vietnam. Made for the streets." />
-  <meta
-    property="og:description"
-    content="Affordable, breathable Vietnamese-inspired streetwear tailored for Singapore's warm weather, shipped in 100% recyclable packaging."
-  />
-  <meta property="og:type" content="website" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Mốt Studio",
-      "slogan": "Inspired by Vietnam. Made for the streets.",
-      "email": "hello@motstudio.sg",
-      "areaServed": "SG",
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Mốt Studio Streetwear Catalogue",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": { "@type": "Product", "name": "Saigon Heritage Oversized Tee" },
-            "price": "32.00",
-            "priceCurrency": "SGD"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": { "@type": "Product", "name": "Lotus Camo Boxy Tee" },
-            "price": "35.00",
-            "priceCurrency": "SGD"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": { "@type": "Product", "name": "Hanoi Street Lightweight Hoodie" },
-            "price": "58.00",
-            "priceCurrency": "SGD"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": { "@type": "Product", "name": "Mekong Wide-Leg Baggy Jeans" },
-            "price": "55.00",
-            "priceCurrency": "SGD"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": { "@type": "Product", "name": "Street Fit Bundle" },
-            "price": "80.00",
-            "priceCurrency": "SGD"
-          }
-        ]
-      }
-    }
-  </script>
+  <title>MỐT STUDIO — Inspired by Vietnam. Made for the streets.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: '#1B2A4A',
-            ivory: '#FDFBF7',
-            terracotta: '#C05A46',
-            sage: '#4A6B5D',
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          boxShadow: {
-            'brutal': '6px 6px 0px 0px #1B2A4A',
-            'brutal-sm': '4px 4px 0px 0px #1B2A4A',
-            'brutal-terracotta': '6px 6px 0px 0px #C05A46',
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --navy: #1E2D46;
+      --terracotta: #C2593F;
+      --sage: #6E8773;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--navy);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* TOP NAV */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid rgba(30, 45, 70, 0.1);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.05rem; letter-spacing: 0.03em;
+    }
+    .brand-box {
+      width: 30px; height: 30px; background: var(--navy); color: var(--white);
+      display: grid; place-items: center; border-radius: 6px; font-weight: 800; font-size: 0.9rem;
+    }
+    .brand-name span { color: var(--terracotta); }
+    nav { display: flex; align-items: center; gap: 22px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; }
+    nav a:hover { color: var(--terracotta); }
+    .nav-cta {
+      background: var(--navy); color: var(--white) !important;
+      padding: 9px 15px; border-radius: 6px;
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 48px 24px; }
+
+    /* HERO */
+    .hero {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center;
+      padding-bottom: 44px; border-bottom: 1px solid rgba(30, 45, 70, 0.1);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(30, 45, 70, 0.25); border-radius: 999px;
+      padding: 5px 12px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta); }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.2rem); line-height: 1.08; margin-bottom: 14px; }
+    h1 .accent { color: var(--terracotta); }
+    .hero-sub { font-size: 0.98rem; opacity: 0.88; max-width: 540px; margin-bottom: 22px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-dark {
+      background: var(--navy); color: var(--white); border: none; cursor: pointer;
+      padding: 12px 20px; border-radius: 6px; font-weight: 700; font-size: 0.88rem;
+      display: inline-flex; align-items: center; gap: 8px; font-family: inherit;
+    }
+    .btn-dark:disabled {
+      opacity: 0.55; cursor: not-allowed;
+    }
+    .btn-outline {
+      background: transparent; color: var(--navy);
+      border: 1px solid rgba(30, 45, 70, 0.3); border-radius: 6px;
+      padding: 12px 18px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      font-family: inherit;
+    }
+    .hero-frame {
+      background: var(--navy); padding: 10px; border-radius: 12px;
+      box-shadow: 10px 10px 0 var(--terracotta);
+    }
+    .hero-frame img { width: 100%; height: 340px; object-fit: cover; border-radius: 8px; }
+
+    /* MISSION */
+    .mission-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      padding: 36px 0; border-bottom: 1px solid rgba(30, 45, 70, 0.1);
+    }
+    .mission-box {
+      background: var(--white); border: 1.5px solid var(--navy); border-radius: 10px;
+      padding: 18px; box-shadow: 5px 5px 0 var(--navy);
+    }
+    .mission-box h3 { font-size: 0.95rem; margin-bottom: 6px; }
+    .mission-box p { font-size: 0.85rem; opacity: 0.85; }
+
+    /* CATALOGUE HEADER */
+    .cat-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 24px; margin-top: 44px; margin-bottom: 26px; flex-wrap: wrap;
+    }
+    .cat-tag {
+      display: inline-block; background: var(--navy); color: var(--white);
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em;
+      padding: 4px 10px; border-radius: 4px; margin-bottom: 8px;
+    }
+    .cat-title { font-size: clamp(1.7rem, 3.5vw, 2.5rem); font-weight: 800; line-height: 1.1; }
+    .cat-meta { max-width: 360px; font-size: 0.84rem; font-weight: 500; opacity: 0.88; }
+
+    /* 3-COLUMN PRODUCT GRID */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      background: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 7px 7px 0 var(--navy);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card-img { width: 100%; height: 225px; object-fit: cover; border-bottom: 2px solid var(--navy); }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+
+    .price-size-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .badge-price {
+      background: var(--navy); color: var(--white);
+      font-weight: 800; font-size: 0.78rem; padding: 4px 9px; border-radius: 4px;
+    }
+    .size-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+    .chip {
+      border: 1.5px solid var(--navy); background: var(--bg); color: var(--navy);
+      font-family: inherit; font-size: 0.7rem; font-weight: 800;
+      padding: 4px 8px; border-radius: 4px; cursor: pointer;
+    }
+    .chip.active { background: var(--terracotta); color: var(--white); border-color: var(--terracotta); }
+
+    .card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+    .card-desc { font-size: 0.82rem; opacity: 0.86; margin-bottom: 12px; }
+
+    .colour-row { margin-bottom: 12px; }
+    .colour-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; display: block; margin-bottom: 4px; }
+    .colour-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    .specs-box {
+      background: var(--navy); color: var(--white);
+      border-radius: 6px; padding: 10px 12px; margin-bottom: 14px;
+    }
+    .specs-label {
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em;
+      color: #F4C0A8; display: block; margin-bottom: 3px;
+    }
+    .specs-text { font-size: 0.76rem; line-height: 1.4; }
+
+    .reg-btn {
+      width: 100%; background: var(--navy); color: var(--white);
+      border: none; border-radius: 6px; padding: 11px 12px;
+      font-family: inherit; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    }
+    .reg-btn:hover { background: var(--terracotta); }
+
+    /* ROW 2: JEANS + TERRACOTTA BUNDLE */
+    .row-2 {
+      display: grid; grid-template-columns: 1fr 2fr; gap: 24px; margin-top: 24px;
+    }
+    .bundle-card {
+      background: var(--terracotta); color: var(--white);
+      border: 2px solid var(--navy); border-radius: 12px;
+      overflow: hidden; box-shadow: 7px 7px 0 var(--navy);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .bundle-img { width: 100%; height: 245px; object-fit: cover; border-bottom: 2px solid var(--navy); }
+    .bundle-body { padding: 18px 20px; }
+    .bundle-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .bundle-pill {
+      background: var(--navy); color: var(--white); font-size: 0.68rem;
+      font-weight: 800; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 4px;
+    }
+    .save-badge {
+      background: var(--white); color: var(--navy); font-size: 0.72rem;
+      font-weight: 800; padding: 4px 10px; border-radius: 4px;
+    }
+    .bundle-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
+    .bundle-desc { font-size: 0.86rem; opacity: 0.95; margin-bottom: 14px; max-width: 680px; }
+    .bundle-controls {
+      display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;
+    }
+    .bundle-card .chip { background: rgba(255, 255, 255, 0.92); color: var(--navy); border-color: var(--navy); }
+    .bundle-card .chip.active { background: var(--navy); color: var(--white); }
+    .bundle-card .reg-btn { background: var(--navy); color: var(--white); max-width: 320px; }
+    .bundle-card .reg-btn:hover { background: var(--white); color: var(--navy); }
+
+    /* CALCULATOR, FAQ, SIGNUP */
+    .section-block { margin-top: 56px; }
+    .calc-panel {
+      background: var(--navy); color: var(--white); border-radius: 12px;
+      padding: 28px; box-shadow: 7px 7px 0 var(--terracotta); margin-top: 14px;
+    }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+    .calc-panel input {
+      width: 100%; padding: 11px 12px; border-radius: 6px; border: none;
+      margin-top: 8px; font-weight: 800; font-size: 1.05rem; color: var(--navy);
+    }
+    .stats-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat-box { background: rgba(255, 255, 255, 0.12); padding: 16px; border-radius: 8px; text-align: center; }
+    .stat-box strong { display: block; font-size: 1.8rem; }
+
+    .faq-wrap { display: grid; gap: 10px; margin-top: 14px; }
+    details {
+      background: var(--white); border: 1.5px solid var(--navy);
+      border-radius: 8px; padding: 14px 18px;
+    }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { margin-top: 8px; font-size: 0.9rem; opacity: 0.9; }
+
+    .form-box {
+      background: var(--white); border: 2px solid var(--navy); border-radius: 12px;
+      padding: 26px; box-shadow: 7px 7px 0 var(--navy); max-width: 700px; margin-top: 14px;
+    }
+    .banner {
+      background: var(--bg); border-left: 4px solid var(--terracotta);
+      padding: 11px 14px; border-radius: 6px; font-weight: 700; font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+    .f-group { margin-bottom: 13px; }
+    .f-group label { display: block; font-weight: 700; font-size: 0.84rem; margin-bottom: 4px; }
+    .f-group input, .f-group select {
+      width: 100%; padding: 10px 12px; border-radius: 6px;
+      border: 1.5px solid rgba(30, 45, 70, 0.3); font-family: inherit; font-size: 0.92rem;
+      background: var(--white); color: var(--navy);
+    }
+    .f-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .pdpa-row { display: flex; gap: 9px; align-items: flex-start; margin: 12px 0 16px; font-size: 0.84rem; }
+    .pdpa-row input { width: auto; margin-top: 3px; }
+    .msg { margin-top: 12px; font-weight: 700; font-size: 0.9rem; }
+
+    footer {
+      text-align: center; padding: 32px 20px; margin-top: 56px;
+      border-top: 1px solid rgba(30, 45, 70, 0.14); font-size: 0.82rem; opacity: 0.85;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .mission-strip, .grid-3, .row-2, .calc-grid, .f-3 { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
 </head>
-<body class="bg-ivory text-navy font-sans antialiased selection:bg-terracotta selection:text-ivory overflow-x-hidden max-w-full">
+<body>
 
-  <!-- Sticky Navigation Header -->
-  <header class="sticky top-0 z-50 w-full bg-ivory border-b-2 border-navy relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
-      <a href="#hero" class="flex items-center gap-2 py-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded-lg">
-        <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-navy text-ivory font-extrabold text-sm sm:text-base tracking-tighter group-hover:bg-terracotta transition-colors">
-          M
-        </span>
-        <span class="font-extrabold text-base sm:text-xl tracking-tight text-navy">
-          MỐT <span class="font-extrabold text-terracotta">STUDIO</span>
-        </span>
-      </a>
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="brand-logo">
+      <div class="brand-box">M</div>
+      <div class="brand-name">MỐT <span>STUDIO</span></div>
+    </a>
+    <nav>
+      <a href="#mission">MISSION</a>
+      <a href="#catalogue">CATALOGUE</a>
+      <a href="#impact">IMPACT CALC</a>
+      <a href="#faq">FAQ</a>
+      <a href="#join" class="nav-cta">JOIN DROP LIST</a>
+    </nav>
+  </div>
+</header>
 
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-xs sm:text-sm font-bold tracking-wide uppercase text-navy">
-        <a href="#mission" class="hover:text-terracotta transition-colors py-2">Mission</a>
-        <a href="#drops" class="hover:text-terracotta transition-colors py-2">Catalogue</a>
-        <a href="#impact-calculator" class="hover:text-terracotta transition-colors py-2">Impact Calc</a>
-        <a href="#faq" class="hover:text-terracotta transition-colors py-2">FAQ</a>
-        <a href="#contact" class="px-4 py-2.5 rounded-lg bg-navy text-ivory border-2 border-navy hover:bg-terracotta transition-colors">
-          Join Drop List
-        </a>
-      </nav>
-
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        aria-label="Toggle navigation menu"
-        class="md:hidden min-w-[44px] min-h-[44px] p-2 rounded-xl border-2 border-navy bg-ivory text-navy hover:bg-navy hover:text-ivory transition-colors flex items-center justify-center"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Floating Compact Mobile Drawer (does not push page content down) -->
-    <div id="mobile-menu" class="hidden md:hidden absolute top-full inset-x-0 z-50 bg-ivory border-b-2 border-navy shadow-brutal px-4 py-3">
-      <div class="grid grid-cols-2 gap-2">
-        <a href="#mission" class="mobile-nav-link py-2.5 px-3 rounded-lg border-2 border-navy font-extrabold uppercase text-xs text-center text-navy hover:bg-navy hover:text-ivory transition-colors">Mission</a>
-        <a href="#drops" class="mobile-nav-link py-2.5 px-3 rounded-lg border-2 border-navy font-extrabold uppercase text-xs text-center text-navy hover:bg-navy hover:text-ivory transition-colors">Catalogue</a>
-        <a href="#impact-calculator" class="mobile-nav-link py-2.5 px-3 rounded-lg border-2 border-navy font-extrabold uppercase text-xs text-center text-navy hover:bg-navy hover:text-ivory transition-colors">Impact Calc</a>
-        <a href="#faq" class="mobile-nav-link py-2.5 px-3 rounded-lg border-2 border-navy font-extrabold uppercase text-xs text-center text-navy hover:bg-navy hover:text-ivory transition-colors">FAQ</a>
-      </div>
-      <a href="#contact" class="mobile-nav-link block w-full py-3 px-4 rounded-lg bg-navy text-ivory border-2 border-navy font-extrabold uppercase text-xs text-center mt-2 hover:bg-terracotta transition-colors">
-        Join Drop List
-      </a>
-    </div>
-  </header>
-
-  <main class="w-full overflow-x-hidden">
-    <!-- 1. HERO SECTION -->
-    <section id="hero" class="relative py-5 sm:py-9 lg:py-10 bg-ivory border-b-2 border-navy">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-          <div class="lg:col-span-6 space-y-3.5 sm:space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory text-navy border-2 border-navy text-[11px] sm:text-xs font-extrabold tracking-wide uppercase">
-              <span class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
-              SG Streetwear • Small-Batch & Pre-Order
-            </div>
-
-            <div>
-              <p class="text-[11px] sm:text-sm font-extrabold uppercase tracking-widest text-navy mb-1">
-                Mốt Studio
-              </p>
-              <h1 class="text-[28px] sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] text-navy">
-                Inspired by Vietnam.<br />
-                <span class="text-terracotta">Made for the streets.</span>
-              </h1>
-            </div>
-
-            <p class="text-xs sm:text-base text-navy max-w-xl leading-relaxed font-medium">
-              Affordable, lightweight everyday streetwear infused with Vietnamese-inspired motifs and tailored for Singapore's warm and humid climate—produced in small limited batches or via pre-order with 100% recyclable packaging.
-            </p>
-
-            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5 pt-1">
-              <a
-                href="#drops"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-navy text-ivory font-extrabold text-sm sm:text-base tracking-wide border-2 border-navy shadow-brutal-sm hover:bg-terracotta hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
-              >
-                Explore Catalogue (5 Items)
-                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </a>
-              <a
-                href="#mission"
-                class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-ivory text-navy font-extrabold text-sm sm:text-base border-2 border-navy hover:bg-navy hover:text-ivory transition-colors"
-              >
-                Our Story
-              </a>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-3 border-t-2 border-navy max-w-lg">
-              <div>
-                <p class="font-extrabold text-xs sm:text-lg text-navy">2–3 / 10–14d</p>
-                <p class="text-[11px] sm:text-xs font-semibold text-navy">Stock / Pre-order SG</p>
-              </div>
-              <div>
-                <p class="font-extrabold text-xs sm:text-lg text-navy">Free S$60+</p>
-                <p class="text-[11px] sm:text-xs font-semibold text-navy">Courier (S$4 under)</p>
-              </div>
-              <div>
-                <p class="font-extrabold text-xs sm:text-lg text-navy">10% Off</p>
-                <p class="text-[11px] sm:text-xs font-semibold text-navy">SG students (.edu.sg)</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 w-full min-w-0">
-            <div class="relative rounded-2xl border-2 border-navy bg-navy p-2 sm:p-2.5 shadow-brutal-sm sm:shadow-brutal">
-              <img
-                src="hero.png"
-                alt="Mốt Studio Singapore streetwear lookbook"
-                class="w-full h-56 sm:h-72 md:h-96 object-cover rounded-xl"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div
-                style="display: none;"
-                class="w-full h-56 sm:h-72 md:h-96 rounded-xl bg-navy text-ivory border-2 border-ivory flex-col items-center justify-center p-5 text-center"
-              >
-                <span class="px-3 py-1 rounded-full bg-navy text-ivory border border-ivory text-xs font-extrabold uppercase tracking-wider mb-2">
-                  Mốt Studio SG
-                </span>
-                <p class="text-base sm:text-xl font-extrabold tracking-tight text-ivory">Hero Lookbook: hero.png</p>
-                <p class="text-xs sm:text-sm text-ivory mt-1">Navy (#1B2A4A) • Ivory (#FDFBF7) • Terracotta (#C05A46) • Sage (#4A6B5D)</p>
-              </div>
-              <div class="bg-navy text-ivory px-2 pt-2 pb-1 flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-sm font-bold">
-                <span>Online Store — Singapore Only</span>
-                <span class="px-2 py-0.5 rounded bg-ivory text-navy font-extrabold">Mốt = Fashion / Style / Trend</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. ABOUT / MISSION SECTION -->
-    <section id="mission" class="py-12 sm:py-24 bg-navy text-ivory border-b-2 border-navy">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-10 sm:mb-16">
-          <span class="inline-block px-3.5 py-1 rounded-md bg-ivory text-navy text-xs font-extrabold uppercase tracking-widest mb-4">
-            About Mốt Studio
-          </span>
-          <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-ivory">
-            In Vietnamese, <span class="text-terracotta underline decoration-sage decoration-4 underline-offset-4">"mốt"</span> means fashion, style, or trend.
-          </h2>
-          <p class="mt-4 sm:mt-5 text-sm sm:text-lg text-ivory leading-relaxed font-medium">
-            Mốt Studio bridges Vietnamese cultural motifs with contemporary Singaporean street culture—crafting lightweight, breathable streetwear in small limited batches and pre-orders with 100% recyclable packaging.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          <div class="rounded-2xl bg-ivory text-navy p-5 sm:p-6 border-2 border-ivory shadow-brutal-terracotta flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-navy text-ivory flex items-center justify-center font-extrabold text-base sm:text-lg mb-4">01</div>
-              <h3 class="text-lg sm:text-xl font-extrabold mb-2 text-navy">Vietnamese Motifs</h3>
-              <p class="text-sm text-navy leading-relaxed">
-                Lacquer-inspired back prints, embroidered lotus details, terracotta accent stitching, and Vietnamese wave pocket embroidery.
-              </p>
-            </div>
-            <p class="mt-4 pt-3 border-t-2 border-navy text-xs font-extrabold uppercase tracking-wider text-navy">Heritage Craft</p>
-          </div>
-
-          <div class="rounded-2xl bg-ivory text-navy p-5 sm:p-6 border-2 border-ivory shadow-brutal-terracotta flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-navy text-ivory flex items-center justify-center font-extrabold text-base sm:text-lg mb-4">02</div>
-              <h3 class="text-lg sm:text-xl font-extrabold mb-2 text-navy">Warm-Weather Comfort</h3>
-              <p class="text-sm text-navy leading-relaxed">
-                Engineered with 210–220 gsm combed cotton, 280 gsm French terry for air-conditioned spaces, and 11 oz washed denim for tropical living.
-              </p>
-            </div>
-            <p class="mt-4 pt-3 border-t-2 border-navy text-xs font-extrabold uppercase tracking-wider text-navy">SG Climate Tailored</p>
-          </div>
-
-          <div class="rounded-2xl bg-ivory text-navy p-5 sm:p-6 border-2 border-ivory shadow-brutal-terracotta flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-navy text-ivory flex items-center justify-center font-extrabold text-base sm:text-lg mb-4">03</div>
-              <h3 class="text-lg sm:text-xl font-extrabold mb-2 text-navy">Hybrid Small-Batch & Pre-Order</h3>
-              <p class="text-sm text-navy leading-relaxed">
-                Ready-stock drops dispatch in 2–3 working days; pre-orders are made to order in 10–14 working days to eliminate unsold deadstock.
-              </p>
-            </div>
-            <p class="mt-4 pt-3 border-t-2 border-navy text-xs font-extrabold uppercase tracking-wider text-navy">Zero Deadstock</p>
-          </div>
-
-          <div class="rounded-2xl bg-ivory text-navy p-5 sm:p-6 border-2 border-ivory shadow-brutal-terracotta flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-navy text-ivory flex items-center justify-center font-extrabold text-base sm:text-lg mb-4">04</div>
-              <h3 class="text-lg sm:text-xl font-extrabold mb-2 text-navy">100% Recyclable Packaging</h3>
-              <p class="text-sm text-navy leading-relaxed">
-                Every order ships in 100% recyclable paper mailers and plastic-free packaging across Singapore, with 10% student discount and S$80 bundle savings.
-              </p>
-            </div>
-            <p class="mt-4 pt-3 border-t-2 border-navy text-xs font-extrabold uppercase tracking-wider text-navy">Plastic-Free Delivery</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. PRODUCT SHOWCASE SECTION (ALL 5 ITEMS FROM RAG PDF) -->
-    <section id="drops" class="py-12 sm:py-24 bg-ivory border-b-2 border-navy">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
-          <div>
-            <span class="inline-block px-3.5 py-1 rounded-md bg-navy text-ivory text-xs font-extrabold uppercase tracking-widest mb-3">
-              Product Catalogue & Pricing (SGD)
-            </span>
-            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy">
-              All 5 Streetwear Pieces & Bundle
-            </h2>
-          </div>
-          <p class="text-xs sm:text-base font-semibold text-navy max-w-md">
-            Free SG delivery on orders S$60.00+ (S$4.00 flat under S$60). Full-time SG students enjoy 10% off regular-priced items (excludes bundles).
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          <!-- Item 1: Saigon Heritage Oversized Tee -->
-          <article class="w-full rounded-2xl bg-ivory border-2 border-navy shadow-brutal-sm md:shadow-brutal overflow-hidden flex flex-col justify-between group">
-            <div>
-              <div class="border-b-2 border-navy bg-ivory">
-                <img
-                  src="Saigon Heritage Oversized Tee.PNG"
-                  alt="Saigon Heritage Oversized Tee in Navy with Vietnamese lacquer-inspired back print"
-                  class="w-full h-60 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <div
-                  style="display: none;"
-                  class="w-full h-60 sm:h-64 bg-navy text-ivory flex-col items-center justify-center p-6 text-center"
-                >
-                  <span class="px-3 py-1 rounded bg-ivory text-navy text-xs font-extrabold uppercase mb-2">
-                    Tee • Sizes S, M, L, XL
-                  </span>
-                  <p class="text-lg font-extrabold text-ivory">Saigon Heritage Oversized Tee</p>
-                  <p class="text-xs text-ivory mt-1">Colors: Ivory, Navy • 220 gsm Combed Cotton</p>
-                </div>
-              </div>
-
-              <div class="p-5 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span class="px-3 py-1 rounded-md bg-navy text-ivory text-xs font-extrabold">
-                    S$32.00
-                  </span>
-                  <span class="px-3 py-1 rounded-md bg-ivory text-navy border-2 border-navy text-xs font-extrabold uppercase tracking-wider">
-                    S, M, L, XL
-                  </span>
-                </div>
-                <h3 class="text-lg sm:text-xl font-extrabold text-navy mb-2">
-                  Saigon Heritage Oversized Tee
-                </h3>
-                <p class="text-sm text-navy leading-relaxed mb-4">
-                  Heavyweight yet breathable 220 gsm combed cotton, relaxed drop-shoulder fit, Vietnamese lacquer-inspired back print. Colors: Ivory, Navy.
-                </p>
-                <div class="mb-4">
-                  <label for="size-saigon-tee" class="block text-xs font-extrabold uppercase tracking-wider text-navy mb-1.5">
-                    Select Size
-                  </label>
-                  <select id="size-saigon-tee" class="w-full px-3 py-2.5 rounded-xl bg-ivory border-2 border-navy text-navy font-extrabold text-sm focus:outline-none focus:ring-2 focus:ring-terracotta">
-                    <option value="S">S</option>
-                    <option value="M" selected>M</option>
-                    <option value="L">L</option>
-                    <option value="XL">XL</option>
-                  </select>
-                </div>
-                <div class="p-3.5 rounded-xl bg-navy text-ivory border-2 border-navy">
-                  <p class="text-xs font-extrabold uppercase tracking-wider text-ivory mb-0.5">Specs & Perks</p>
-                  <p class="text-xs sm:text-sm font-bold text-ivory">
-                    10% student discount eligible or pair in the S$80.00 Street Fit Bundle.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="px-5 sm:px-6 pb-5 sm:pb-6">
-              <button
-                type="button"
-                data-item="Saigon Heritage Oversized Tee (S$32.00)"
-                data-size-select="size-saigon-tee"
-                class="reserve-btn w-full py-3.5 px-5 rounded-xl bg-navy text-ivory border-2 border-navy font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-terracotta transition-colors cursor-pointer"
-              >
-                Register Pre-Order Interest
-              </button>
-            </div>
-          </article>
-
-          <!-- Item 2: Lotus Camo Boxy Tee -->
-          <article class="w-full rounded-2xl bg-ivory border-2 border-navy shadow-brutal-sm md:shadow-brutal overflow-hidden flex flex-col justify-between group">
-            <div>
-              <div class="border-b-2 border-navy bg-ivory">
-                <img
-                  src="Lotus Camo Boxy Tee.PNG"
-                  alt="Lotus Camo Boxy Tee in 210 gsm breathable cotton blend with subtle sage camouflage and embroidered lotus motif"
-                  class="w-full h-60 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <div
-                  style="display: none;"
-                  class="w-full h-60 sm:h-64 bg-sage text-ivory flex-col items-center justify-center p-6 text-center"
-                >
-                  <span class="px-3 py-1 rounded bg-ivory text-navy text-xs font-extrabold uppercase mb-2">
-                    Boxy Tee • Sizes S, M, L, XL
-                  </span>
-                  <p class="text-lg font-extrabold text-ivory">Lotus Camo Boxy Tee</p>
-                  <p class="text-xs text-ivory mt-1">Sage Camouflage • Embroidered Lotus Motif</p>
-                </div>
-              </div>
-
-              <div class="p-5 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span class="px-3 py-1 rounded-md bg-navy text-ivory text-xs font-extrabold">
-                    S$35.00
-                  </span>
-                  <span class="px-3 py-1 rounded-md bg-ivory text-navy border-2 border-navy text-xs font-extrabold uppercase tracking-wider">
-                    S, M, L, XL
-                  </span>
-                </div>
-                <h3 class="text-lg sm:text-xl font-extrabold text-navy mb-2">
-                  Lotus Camo Boxy Tee
-                </h3>
-                <p class="text-sm text-navy leading-relaxed mb-4">
-                  Lightweight 210 gsm breathable cotton blend featuring a subtle sage camouflage pattern with an embroidered Vietnamese lotus motif.
-                </p>
-                <div class="mb-4">
-                  <label for="size-lotus-tee" class="block text-xs font-extrabold uppercase tracking-wider text-navy mb-1.5">
-                    Select Size
-                  </label>
-                  <select id="size-lotus-tee" class="w-full px-3 py-2.5 rounded-xl bg-ivory border-2 border-navy text-navy font-extrabold text-sm focus:outline-none focus:ring-2 focus:ring-terracotta">
-                    <option value="S">S</option>
-                    <option value="M" selected>M</option>
-                    <option value="L">L</option>
-                    <option value="XL">XL</option>
-                  </select>
-                </div>
-                <div class="p-3.5 rounded-xl bg-navy text-ivory border-2 border-navy">
-                  <p class="text-xs font-extrabold uppercase tracking-wider text-ivory mb-0.5">Specs & Perks</p>
-                  <p class="text-xs sm:text-sm font-bold text-ivory">
-                    Airy 210 gsm weave for 32°C weather; 10% student discount or Street Fit Bundle eligible.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="px-5 sm:px-6 pb-5 sm:pb-6">
-              <button
-                type="button"
-                data-item="Lotus Camo Boxy Tee (S$35.00)"
-                data-size-select="size-lotus-tee"
-                class="reserve-btn w-full py-3.5 px-5 rounded-xl bg-navy text-ivory border-2 border-navy font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-terracotta transition-colors cursor-pointer"
-              >
-                Register Pre-Order Interest
-              </button>
-            </div>
-          </article>
-
-          <!-- Item 3: Hanoi Street Lightweight Hoodie -->
-          <article class="w-full rounded-2xl bg-ivory border-2 border-navy shadow-brutal-sm md:shadow-brutal overflow-hidden flex flex-col justify-between group">
-            <div>
-              <div class="border-b-2 border-navy bg-ivory">
-                <img
-                  src="Hanoi Street Lightweight Hoodie.PNG"
-                  alt="Hanoi Street Lightweight Hoodie in breathable 280 gsm French terry with terracotta accent stitching"
-                  class="w-full h-60 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <div
-                  style="display: none;"
-                  class="w-full h-60 sm:h-64 bg-navy text-ivory flex-col items-center justify-center p-6 text-center"
-                >
-                  <span class="px-3 py-1 rounded bg-ivory text-navy text-xs font-extrabold uppercase mb-2">
-                    Hoodie • Sizes S, M, L, XL
-                  </span>
-                  <p class="text-lg font-extrabold text-ivory">Hanoi Street Lightweight Hoodie</p>
-                  <p class="text-xs text-ivory mt-1">280 gsm French Terry • Terracotta Stitching</p>
-                </div>
-              </div>
-
-              <div class="p-5 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span class="px-3 py-1 rounded-md bg-navy text-ivory text-xs font-extrabold">
-                    S$58.00
-                  </span>
-                  <span class="px-3 py-1 rounded-md bg-ivory text-navy border-2 border-navy text-xs font-extrabold uppercase tracking-wider">
-                    S, M, L, XL
-                  </span>
-                </div>
-                <h3 class="text-lg sm:text-xl font-extrabold text-navy mb-2">
-                  Hanoi Street Lightweight Hoodie
-                </h3>
-                <p class="text-sm text-navy leading-relaxed mb-4">
-                  Breathable 280 gsm French terry fabric suited for air-conditioned spaces and cool evenings without overheating, with terracotta accent stitching details.
-                </p>
-                <div class="mb-4">
-                  <label for="size-hanoi-hoodie" class="block text-xs font-extrabold uppercase tracking-wider text-navy mb-1.5">
-                    Select Size
-                  </label>
-                  <select id="size-hanoi-hoodie" class="w-full px-3 py-2.5 rounded-xl bg-ivory border-2 border-navy text-navy font-extrabold text-sm focus:outline-none focus:ring-2 focus:ring-terracotta">
-                    <option value="S">S</option>
-                    <option value="M" selected>M</option>
-                    <option value="L">L</option>
-                    <option value="XL">XL</option>
-                  </select>
-                </div>
-                <div class="p-3.5 rounded-xl bg-navy text-ivory border-2 border-navy">
-                  <p class="text-xs font-extrabold uppercase tracking-wider text-ivory mb-0.5">Specs & Perks</p>
-                  <p class="text-xs sm:text-sm font-bold text-ivory">
-                    10% student discount eligible (S$52.20 after discount with .edu.sg verification).
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="px-5 sm:px-6 pb-5 sm:pb-6">
-              <button
-                type="button"
-                data-item="Hanoi Street Lightweight Hoodie (S$58.00)"
-                data-size-select="size-hanoi-hoodie"
-                class="reserve-btn w-full py-3.5 px-5 rounded-xl bg-navy text-ivory border-2 border-navy font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-terracotta transition-colors cursor-pointer"
-              >
-                Register Pre-Order Interest
-              </button>
-            </div>
-          </article>
-
-          <!-- Item 4: Mekong Wide-Leg Baggy Jeans -->
-          <article class="w-full rounded-2xl bg-ivory border-2 border-navy shadow-brutal-sm md:shadow-brutal overflow-hidden flex flex-col justify-between group">
-            <div>
-              <div class="border-b-2 border-navy bg-ivory">
-                <img
-                  src="Mekong Wide-Leg Baggy Jeans.PNG"
-                  alt="Mekong Wide-Leg Baggy Jeans in 11 oz lightweight washed denim with Vietnamese wave pocket embroidery"
-                  class="w-full h-60 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <div
-                  style="display: none;"
-                  class="w-full h-60 sm:h-64 bg-navy text-ivory flex-col items-center justify-center p-6 text-center"
-                >
-                  <span class="px-3 py-1 rounded bg-ivory text-navy text-xs font-extrabold uppercase mb-2">
-                    Denim • Waist 28, 30, 32, 34
-                  </span>
-                  <p class="text-lg font-extrabold text-ivory">Mekong Wide-Leg Baggy Jeans</p>
-                  <p class="text-xs text-ivory mt-1">11 oz Washed Denim • Wave Pocket Embroidery</p>
-                </div>
-              </div>
-
-              <div class="p-5 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span class="px-3 py-1 rounded-md bg-navy text-ivory text-xs font-extrabold">
-                    S$55.00
-                  </span>
-                  <span class="px-3 py-1 rounded-md bg-ivory text-navy border-2 border-navy text-xs font-extrabold uppercase tracking-wider">
-                    Waist 28, 30, 32, 34
-                  </span>
-                </div>
-                <h3 class="text-lg sm:text-xl font-extrabold text-navy mb-2">
-                  Mekong Wide-Leg Baggy Jeans
-                </h3>
-                <p class="text-sm text-navy leading-relaxed mb-4">
-                  11 oz lightweight washed denim designed for all-day comfort in tropical weather, featuring contrast stitching and subtle Vietnamese wave pocket embroidery.
-                </p>
-                <div class="mb-4">
-                  <label for="size-mekong-jeans" class="block text-xs font-extrabold uppercase tracking-wider text-navy mb-1.5">
-                    Select Waist Size
-                  </label>
-                  <select id="size-mekong-jeans" class="w-full px-3 py-2.5 rounded-xl bg-ivory border-2 border-navy text-navy font-extrabold text-sm focus:outline-none focus:ring-2 focus:ring-terracotta">
-                    <option value="Waist 28">Waist 28</option>
-                    <option value="Waist 30" selected>Waist 30</option>
-                    <option value="Waist 32">Waist 32</option>
-                    <option value="Waist 34">Waist 34</option>
-                  </select>
-                </div>
-                <div class="p-3.5 rounded-xl bg-navy text-ivory border-2 border-navy">
-                  <p class="text-xs font-extrabold uppercase tracking-wider text-ivory mb-0.5">Specs & Perks</p>
-                  <p class="text-xs sm:text-sm font-bold text-ivory">
-                    Wide-leg cut; 10% student discount eligible or pair in the S$80.00 Street Fit Bundle.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="px-5 sm:px-6 pb-5 sm:pb-6">
-              <button
-                type="button"
-                data-item="Mekong Wide-Leg Baggy Jeans (S$55.00)"
-                data-size-select="size-mekong-jeans"
-                class="reserve-btn w-full py-3.5 px-5 rounded-xl bg-navy text-ivory border-2 border-navy font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-terracotta transition-colors cursor-pointer"
-              >
-                Register Pre-Order Interest
-              </button>
-            </div>
-          </article>
-
-          <!-- Item 5: Street Fit Bundle (Streamlined matching card structure) -->
-          <article class="w-full md:col-span-2 rounded-2xl bg-ivory border-2 border-navy shadow-brutal-sm md:shadow-brutal overflow-hidden flex flex-col justify-between group">
-            <div>
-              <div class="border-b-2 border-navy bg-ivory">
-                <img
-                  src="Street Fit Bundle.PNG"
-                  alt="Street Fit Bundle pairing Saigon Heritage Oversized Tee with Mekong Wide-Leg Baggy Jeans"
-                  class="w-full h-60 sm:h-72 object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <div
-                  style="display: none;"
-                  class="w-full h-60 sm:h-72 bg-navy text-ivory flex-col items-center justify-center p-6 text-center"
-                >
-                  <span class="px-3 py-1 rounded bg-ivory text-navy text-xs font-extrabold uppercase mb-2">
-                    Bundle • 1 Tee + 1 Baggy Jeans
-                  </span>
-                  <p class="text-xl font-extrabold text-ivory">Street Fit Bundle — S$80.00</p>
-                  <p class="text-xs text-ivory mt-1">Image: Street Fit Bundle.PNG</p>
-                </div>
-              </div>
-
-              <div class="p-5 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span class="px-3 py-1 rounded-md bg-terracotta text-ivory text-xs font-extrabold">
-                    S$80.00 • Save Up To S$7.00
-                  </span>
-                  <span class="px-3 py-1 rounded-md bg-ivory text-navy border-2 border-navy text-xs font-extrabold uppercase tracking-wider">
-                    Tees S–XL • Jeans 28–34
-                  </span>
-                </div>
-                <h3 class="text-lg sm:text-xl font-extrabold text-navy mb-2">
-                  Street Fit Bundle
-                </h3>
-                <p class="text-sm text-navy leading-relaxed mb-4">
-                  Any 1 Oversized Tee (Saigon Heritage Tee S$32.00 or Lotus Camo Boxy Tee S$35.00) + 1 Mekong Wide-Leg Baggy Jeans (S$55.00). Qualifies automatically for free Singapore standard courier delivery.
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                  <div>
-                    <label for="size-bundle-tee" class="block text-xs font-extrabold uppercase tracking-wider text-navy mb-1.5">
-                      Tee Size
-                    </label>
-                    <select id="size-bundle-tee" class="w-full px-3 py-2.5 rounded-xl bg-ivory border-2 border-navy text-navy font-extrabold text-sm focus:outline-none focus:ring-2 focus:ring-terracotta">
-                      <option value="Tee S">Tee S</option>
-                      <option value="Tee M" selected>Tee M</option>
-                      <option value="Tee L">Tee L</option>
-                      <option value="Tee XL">Tee XL</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="size-bundle-jeans" class="block text-xs font-extrabold uppercase tracking-wider text-navy mb-1.5">
-                      Jeans Waist Size
-                    </label>
-                    <select id="size-bundle-jeans" class="w-full px-3 py-2.5 rounded-xl bg-ivory border-2 border-navy text-navy font-extrabold text-sm focus:outline-none focus:ring-2 focus:ring-terracotta">
-                      <option value="Waist 28">Waist 28</option>
-                      <option value="Waist 30" selected>Waist 30</option>
-                      <option value="Waist 32">Waist 32</option>
-                      <option value="Waist 34">Waist 34</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="p-3.5 rounded-xl bg-navy text-ivory border-2 border-navy">
-                  <p class="text-xs font-extrabold uppercase tracking-wider text-ivory mb-0.5">Bundle Details & Policy</p>
-                  <p class="text-xs sm:text-sm font-bold text-ivory">
-                    Selectable sizes; cannot be combined or stacked with the 10% student discount or other promo codes.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="px-5 sm:px-6 pb-5 sm:pb-6">
-              <button
-                type="button"
-                data-item="Street Fit Bundle (S$80.00 — 1 Tee + 1 Baggy Jeans)"
-                data-bundle-tee="size-bundle-tee"
-                data-bundle-jeans="size-bundle-jeans"
-                class="reserve-btn w-full py-3.5 px-5 rounded-xl bg-navy text-ivory border-2 border-navy font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-terracotta transition-colors cursor-pointer"
-              >
-                Register Pre-Order Interest
-              </button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRE-ORDER & PACKAGING IMPACT CALCULATOR -->
-    <section id="impact-calculator" class="py-12 sm:py-24 bg-sage border-b-2 border-navy">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="rounded-3xl bg-ivory border-2 border-navy shadow-brutal-sm sm:shadow-brutal p-5 sm:p-10 lg:p-12">
-          <div class="max-w-2xl mb-6 sm:mb-8">
-            <span class="inline-block px-3.5 py-1 rounded-md bg-navy text-ivory text-xs font-extrabold uppercase tracking-widest mb-3">
-              Sustainability Transparency
-            </span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-navy">
-              Pre-Order & Packaging Impact Calculator
-            </h2>
-            <p class="mt-3 text-sm sm:text-base text-navy leading-relaxed font-medium">
-              Enter a batch quantity (e.g., 10 to 500 items) to calculate 100% recyclable packaging units needed and estimated unsold deadstock items avoided.
-            </p>
-          </div>
-
-          <form id="impact-form" class="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 items-end" novalidate>
-            <div class="md:col-span-8">
-              <label for="preorder-count" class="block text-sm font-extrabold text-navy mb-2">
-                Number of pre-order items
-              </label>
-              <input
-                type="number"
-                id="preorder-count"
-                name="preorder-count"
-                min="1"
-                max="10000"
-                step="1"
-                value="100"
-                placeholder="e.g., 10 to 500"
-                required
-                class="w-full px-4 py-3.5 sm:py-4 rounded-xl bg-ivory border-2 border-navy text-navy font-extrabold text-base focus:outline-none focus:ring-2 focus:ring-terracotta"
-              />
-            </div>
-            <div class="md:col-span-4">
-              <button
-                type="submit"
-                id="calculate-impact-btn"
-                class="w-full py-3.5 sm:py-4 px-6 rounded-xl bg-navy text-ivory font-extrabold text-base tracking-wide border-2 border-navy shadow-brutal-sm hover:bg-terracotta hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all cursor-pointer"
-              >
-                Calculate
-              </button>
-            </div>
-          </form>
-
-          <p id="calc-error" role="alert" class="hidden mt-3 px-4 py-3 rounded-xl bg-navy text-ivory text-sm font-bold border-2 border-navy">
-            Please enter a valid whole number of pre-order items (at least 1).
-          </p>
-
-          <div id="impact-results" aria-live="polite" class="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-            <div class="rounded-2xl bg-navy text-ivory p-5 sm:p-6 border-2 border-navy">
-              <p class="text-xs font-extrabold uppercase tracking-widest text-ivory mb-1">
-                100% Recyclable Packaging
-              </p>
-              <p class="text-2xl sm:text-4xl font-extrabold text-ivory" id="packaging-units-output">
-                100 units
-              </p>
-              <p class="mt-2 text-xs sm:text-sm font-bold text-ivory">
-                Recyclable packaging units used
-              </p>
-            </div>
-
-            <div class="rounded-2xl bg-terracotta text-ivory p-5 sm:p-6 border-2 border-navy">
-              <p class="text-xs font-extrabold uppercase tracking-widest text-ivory mb-1">
-                15% Illustrative Overproduction Estimate
-              </p>
-              <p class="text-2xl sm:text-4xl font-extrabold text-ivory" id="deadstock-avoided-output">
-                15 items
-              </p>
-              <p class="mt-2 text-xs sm:text-sm font-bold text-ivory">
-                Estimated unsold deadstock items avoided
-              </p>
-            </div>
-          </div>
-
-          <p class="mt-4 text-xs sm:text-sm font-semibold text-navy">
-            Note: The 15% overproduction benchmark is an illustrative estimate demonstrating how small-batch and pre-order production reduces unsold deadstock.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. FAQ SECTION (5 Q&As ALIGNED WITH RAG KB) -->
-    <section id="faq" class="py-12 sm:py-24 bg-ivory border-b-2 border-navy">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10 sm:mb-12">
-          <span class="inline-block px-3.5 py-1 rounded-md bg-navy text-ivory text-xs font-extrabold uppercase tracking-widest mb-3">
-            Customer Service FAQ
-          </span>
-          <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy">
-            Frequently Asked Questions
-          </h2>
-        </div>
-
-        <div class="space-y-3.5 sm:space-y-4" id="faq-accordion">
-          <div class="rounded-2xl border-2 border-navy bg-ivory overflow-hidden shadow-brutal-sm">
-            <h3>
-              <button
-                type="button"
-                aria-expanded="true"
-                class="faq-trigger w-full px-4 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-3 sm:gap-4 font-extrabold text-sm sm:text-lg text-navy hover:bg-ivory transition-colors cursor-pointer"
-              >
-                <span>1. How do small-batch drops, pre-orders, and Singapore delivery fees work?</span>
-                <span class="faq-icon shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-navy text-ivory flex items-center justify-center font-bold text-base sm:text-lg">−</span>
-              </button>
-            </h3>
-            <div class="faq-panel px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-base text-navy leading-relaxed border-t-2 border-navy pt-3.5 sm:pt-4 font-medium">
-              Mốt Studio ships strictly within Singapore. Ready-stock small-batch items dispatch within 2–3 working days, while pre-order items require 10–14 working days for production and local delivery. Standard courier is flat S$4.00, and free for orders of S$60.00 SGD and above.
-            </div>
-          </div>
-
-          <div class="rounded-2xl border-2 border-navy bg-ivory overflow-hidden shadow-brutal-sm">
-            <h3>
-              <button
-                type="button"
-                aria-expanded="false"
-                class="faq-trigger w-full px-4 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-3 sm:gap-4 font-extrabold text-sm sm:text-lg text-navy hover:bg-ivory transition-colors cursor-pointer"
-              >
-                <span>2. Are your garments comfortable in Singapore's warm and humid weather?</span>
-                <span class="faq-icon shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-navy text-ivory flex items-center justify-center font-bold text-base sm:text-lg">+</span>
-              </button>
-            </h3>
-            <div class="faq-panel hidden px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-base text-navy leading-relaxed border-t-2 border-navy pt-3.5 sm:pt-4 font-medium">
-              Yes. We use lightweight, breathable fabrics—210–220 gsm combed cotton tees, 280 gsm French terry hoodies suited for air-conditioned spaces and cool evenings, and 11 oz washed denim for all-day tropical comfort.
-            </div>
-          </div>
-
-          <div class="rounded-2xl border-2 border-navy bg-ivory overflow-hidden shadow-brutal-sm">
-            <h3>
-              <button
-                type="button"
-                aria-expanded="false"
-                class="faq-trigger w-full px-4 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-3 sm:gap-4 font-extrabold text-sm sm:text-lg text-navy hover:bg-ivory transition-colors cursor-pointer"
-              >
-                <span>3. What sizes do you carry, and how do the 10% student discount and Street Fit Bundle work?</span>
-                <span class="faq-icon shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-navy text-ivory flex items-center justify-center font-bold text-base sm:text-lg">+</span>
-              </button>
-            </h3>
-            <div class="faq-panel hidden px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-base text-navy leading-relaxed border-t-2 border-navy pt-3.5 sm:pt-4 font-medium">
-              Tops come in S, M, L, and XL with an oversized drop-shoulder fit, and Mekong Baggy Jeans come in waist sizes 28, 30, 32, and 34. Full-time SG students (polytechnics, ITE, JCs, universities) get 10% off regular-priced items using a .edu.sg email or student ID verification (cannot be stacked with the S$80.00 Street Fit Bundle).
-            </div>
-          </div>
-
-          <div class="rounded-2xl border-2 border-navy bg-ivory overflow-hidden shadow-brutal-sm">
-            <h3>
-              <button
-                type="button"
-                aria-expanded="false"
-                class="faq-trigger w-full px-4 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-3 sm:gap-4 font-extrabold text-sm sm:text-lg text-navy hover:bg-ivory transition-colors cursor-pointer"
-              >
-                <span>4. What are your size exchange, refund, and garment care policies?</span>
-                <span class="faq-icon shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-navy text-ivory flex items-center justify-center font-bold text-base sm:text-lg">+</span>
-              </button>
-            </h3>
-            <div class="faq-panel hidden px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-base text-navy leading-relaxed border-t-2 border-navy pt-3.5 sm:pt-4 font-medium">
-              Size exchanges (subject to stock) and defective or incorrect item reports are accepted within 7 days of delivery for unworn, unwashed items with original tags attached. Change-of-mind cash refunds are not permitted on pre-orders once manufacturing starts. Machine wash cold inside-out and hang dry in shade.
-            </div>
-          </div>
-
-          <div class="rounded-2xl border-2 border-navy bg-ivory overflow-hidden shadow-brutal-sm">
-            <h3>
-              <button
-                type="button"
-                aria-expanded="false"
-                class="faq-trigger w-full px-4 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-3 sm:gap-4 font-extrabold text-sm sm:text-lg text-navy hover:bg-ivory transition-colors cursor-pointer"
-              >
-                <span>5. Do you have a physical retail store and what are your customer support hours?</span>
-                <span class="faq-icon shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-navy text-ivory flex items-center justify-center font-bold text-base sm:text-lg">+</span>
-              </button>
-            </h3>
-            <div class="faq-panel hidden px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-base text-navy leading-relaxed border-t-2 border-navy pt-3.5 sm:pt-4 font-medium">
-              Mốt Studio is an online-only store based in Singapore with no physical retail storefront. Support operates Monday to Saturday, 10:00 AM – 7:00 PM SGT (closed Sundays and Singapore Public Holidays) via hello@motstudio.sg or Instagram DM @motstudio.sg.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. CONTACT / SIGN-UP FORM SECTION -->
-    <section id="contact" class="py-12 sm:py-24 bg-navy text-ivory">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
-          <div class="lg:col-span-5 space-y-4 sm:space-y-5">
-            <span class="inline-block px-3.5 py-1 rounded-md bg-ivory text-navy text-xs font-extrabold uppercase tracking-widest">
-              Drop Waitlist & Support • No Payment Required
-            </span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-ivory">
-              Join the Drop List or Contact Us
-            </h2>
-            <p class="text-sm sm:text-base text-ivory leading-relaxed font-medium">
-              Sign up for drop waitlist notifications or enquiries under Singapore's PDPA. We collect only essential identifiers with explicit consent and never sell or disclose personal data to third-party marketers.
-            </p>
-            <div class="p-4 sm:p-5 rounded-2xl bg-ivory text-navy border-2 border-ivory space-y-1.5 text-xs sm:text-sm">
-              <p class="font-extrabold text-navy">Mốt Studio (Online — Singapore)</p>
-              <p class="font-semibold text-navy">Email: hello@motstudio.sg | IG: @motstudio.sg</p>
-              <p class="font-semibold text-navy">Hours: Mon–Sat, 10:00 AM – 7:00 PM SGT</p>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 w-full min-w-0">
-            <form
-              id="signup-form"
-              class="w-full rounded-3xl bg-ivory text-navy p-5 sm:p-8 border-2 border-ivory shadow-brutal-terracotta space-y-4 sm:space-y-5"
-              novalidate
-            >
-              <div id="selected-item-banner" class="hidden px-4 py-2.5 rounded-xl bg-ivory text-navy border-2 border-navy text-xs sm:text-sm font-extrabold">
-                Selected for interest list: <span id="selected-item-name"></span> (no payment required now)
-              </div>
-
-              <div>
-                <label for="user-name" class="block text-sm font-extrabold text-navy mb-1.5 sm:mb-2">
-                  Name <span class="text-terracotta" aria-hidden="true">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="user-name"
-                  name="name"
-                  placeholder="Your name"
-                  required
-                  class="w-full px-4 py-3.5 rounded-xl bg-ivory border-2 border-navy text-navy font-semibold text-base focus:outline-none focus:ring-2 focus:ring-terracotta"
-                />
-              </div>
-
-              <div>
-                <label for="user-email" class="block text-sm font-extrabold text-navy mb-1.5 sm:mb-2">
-                  Email <span class="text-terracotta" aria-hidden="true">*</span>
-                </label>
-                <input
-                  type="email"
-                  id="user-email"
-                  name="email"
-                  placeholder="you@example.com"
-                  required
-                  class="w-full px-4 py-3.5 rounded-xl bg-ivory border-2 border-navy text-navy font-semibold text-base focus:outline-none focus:ring-2 focus:ring-terracotta"
-                />
-              </div>
-
-              <div>
-                <label for="user-message" class="block text-sm font-extrabold text-navy mb-1.5 sm:mb-2">
-                  Message <span class="text-terracotta" aria-hidden="true">*</span>
-                </label>
-                <textarea
-                  id="user-message"
-                  name="message"
-                  rows="4"
-                  placeholder="Ask about sizing, pre-orders, student discount, or drop updates..."
-                  required
-                  class="w-full px-4 py-3.5 rounded-xl bg-ivory border-2 border-navy text-navy font-semibold text-base focus:outline-none focus:ring-2 focus:ring-terracotta"
-                ></textarea>
-              </div>
-
-              <div class="flex items-start gap-3 pt-1">
-                <input
-                  type="checkbox"
-                  id="pdpa-consent"
-                  name="pdpa_consent"
-                  required
-                  class="mt-0.5 w-6 h-6 rounded border-2 border-navy text-terracotta accent-terracotta focus:ring-2 focus:ring-terracotta cursor-pointer shrink-0"
-                />
-                <label for="pdpa-consent" class="text-xs sm:text-sm font-semibold text-navy leading-snug cursor-pointer">
-                  I consent to Mốt Studio collecting my name, email, and enquiry/order details under Singapore's PDPA to process pre-orders, fulfill deliveries, and send drop waitlist notifications. <span class="text-terracotta font-extrabold">*</span>
-                </label>
-              </div>
-
-              <div id="form-feedback" role="status" aria-live="polite" class="hidden p-4 rounded-xl text-sm font-extrabold border-2"></div>
-
-              <button
-                type="submit"
-                class="w-full py-4 px-6 rounded-xl bg-navy text-ivory font-extrabold text-sm sm:text-base tracking-wide border-2 border-navy shadow-brutal-sm hover:bg-terracotta hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all cursor-pointer"
-              >
-                Join Drop List (No Payment Required)
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="w-full bg-ivory text-navy py-8 sm:py-10 border-t-2 border-navy">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
-      <div class="flex items-center gap-2">
-        <span class="font-extrabold text-base sm:text-lg tracking-tight text-navy">MỐT <span class="text-terracotta">STUDIO</span></span>
-        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded bg-navy text-ivory">SG</span>
-      </div>
-      <p class="text-xs sm:text-sm font-bold text-navy text-center">
-        Inspired by Vietnam. Made for the streets. • 100% recyclable packaging.
+<div id="top" class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="pill"><span class="pill-dot"></span> SG STREETWEAR · SMALL-BATCH & PRE-ORDER</div>
+      <h1>Inspired by Vietnam.<br /><span class="accent">Made for the streets.</span></h1>
+      <p class="hero-sub">
+        Lightweight, breathable everyday streetwear with Vietnamese-inspired motifs for Singapore's climate—produced in small batches with recyclable packaging.
       </p>
-      <p class="text-xs font-extrabold text-navy">
-        © <span id="current-year"></span> Mốt Studio
-      </p>
+      <div class="hero-btns">
+        <a href="#catalogue" class="btn-dark">Explore Catalogue (5 Items) →</a>
+        <a href="#mission" class="btn-outline">Our Story</a>
+      </div>
     </div>
-  </footer>
+    <div class="hero-frame">
+      <img
+        src="hero.png"
+        alt="Mốt Studio Lookbook"
+        onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='Street Fit Bundle.PNG';}"
+      />
+    </div>
+  </section>
 
-  <!-- Interactive Vanilla JS -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzPvAFHmNw90TSCizjzl1D6D4UtV3BjANsxq4LmTx6s-oubP-u7z-TbWhZ4vt8MqXS__A/exec';
-      let selectedItem = '';
-      let selectedSize = '';
+  <!-- MISSION -->
+  <section id="mission" class="mission-strip">
+    <div class="mission-box">
+      <h3>2–3d Stock / 10–14d Pre-Order</h3>
+      <p>Small-batch production tailored for Singapore's humid weather without excess unsold stock.</p>
+    </div>
+    <div class="mission-box">
+      <h3>Free SG Courier S$60+</h3>
+      <p>S$4.00 flat courier under S$60, shipping in recyclable mailers.</p>
+    </div>
+    <div class="mission-box">
+      <h3>10% Off SG Students</h3>
+      <p>Eligible on single pieces with student verification (excludes bundles).</p>
+    </div>
+  </section>
 
-      const yearEl = document.getElementById('current-year');
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-      }
+  <!-- CATALOGUE -->
+  <section id="catalogue">
+    <div class="cat-header">
+      <div>
+        <div class="cat-tag">PRODUCT CATALOGUE & PRICING (SGD)</div>
+        <h2 class="cat-title">All 5 Streetwear Pieces & Bundle</h2>
+      </div>
+      <div class="cat-meta">
+        Free SG delivery on orders S$60.00+ (S$4.00 flat under S$60). Full-time SG students enjoy 10% off regular-priced items (excludes bundles).
+      </div>
+    </div>
 
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+    <div class="grid-3" id="topThreeGrid"></div>
+    <div class="row-2" id="bottomTwoGrid"></div>
+  </section>
 
-      if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-          const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-          mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
-          mobileMenu.classList.toggle('hidden');
-        });
+  <!-- IMPACT CALCULATOR -->
+  <section id="impact" class="section-block">
+    <div class="cat-tag">SUSTAINABILITY TOOL</div>
+    <h2 class="cat-title">Pre-Order & Packaging Impact Calculator</h2>
+    <div class="calc-panel">
+      <div class="calc-grid">
+        <div>
+          <label for="batchQty"><strong>Enter Pre-Order Batch Size (items):</strong></label>
+          <input type="number" id="batchQty" value="100" min="1" max="10000" />
+          <p style="font-size:0.76rem; opacity:0.8; margin-top:8px;">
+            1:1 recyclable mailer estimate + illustrative 15% deadstock reduction benchmark.
+          </p>
+        </div>
+        <div class="stats-2">
+          <div class="stat-box">
+            <strong id="outMailers">100</strong>
+            <span>Recyclable Mailers (1:1)</span>
+          </div>
+          <div class="stat-box">
+            <strong id="outDeadstock">15</strong>
+            <span>Deadstock Avoided (~15%)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        mobileLinks.forEach((link) => {
-          link.addEventListener('click', () => {
-            mobileMenuBtn.setAttribute('aria-expanded', 'false');
-            mobileMenu.classList.add('hidden');
-          });
-        });
-      }
+  <!-- FAQ -->
+  <section id="faq" class="section-block">
+    <div class="cat-tag">STORE POLICIES & FAQ</div>
+    <h2 class="cat-title">Quick Answers</h2>
+    <div class="faq-wrap">
+      <details open>
+        <summary>What sizes are available?</summary>
+        <p>Tops (Saigon Heritage Tee, Lotus Camo Tee, Hanoi Hoodie) come in <strong>S, M, L, XL</strong>. Mekong Baggy Jeans come in waist sizes <strong>28, 30, 32, 34</strong>.</p>
+      </details>
+      <details>
+        <summary>Do I pay upfront when joining the drop waitlist?</summary>
+        <p>No upfront payment is required to register pre-order interest.</p>
+      </details>
+      <details>
+        <summary>How much is Singapore delivery?</summary>
+        <p>Free SG delivery on orders <strong>S$60.00+</strong>, or <strong>S$4.00 flat</strong> under S$60. Full-time SG students get <strong>10% off</strong> regular-priced items (excludes bundles).</p>
+      </details>
+    </div>
+  </section>
 
-      const impactForm = document.getElementById('impact-form');
-      const preorderInput = document.getElementById('preorder-count');
-      const packagingOutput = document.getElementById('packaging-units-output');
-      const deadstockOutput = document.getElementById('deadstock-avoided-output');
-      const calcError = document.getElementById('calc-error');
+  <!-- JOIN DROP LIST / PRE-ORDER SIGNUP (REQUIRED SIZE!) -->
+  <section id="join" class="section-block">
+    <div class="cat-tag">JOIN DROP LIST</div>
+    <h2 class="cat-title">Register Pre-Order Interest</h2>
+    <div class="form-box">
+      <div id="selectedSummary" class="banner">
+        Please select an item and size to enable sign-up.
+      </div>
+      <form id="sheetForm">
+        <div class="f-group">
+          <label for="fName">Full Name *</label>
+          <input type="text" id="fName" required placeholder="e.g. Alex Tan" />
+        </div>
+        <div class="f-group">
+          <label for="fEmail">Email Address *</label>
+          <input type="email" id="fEmail" required placeholder="e.g. alex@gmail.com" />
+        </div>
+        <div class="f-group">
+          <label for="fItem">Selected Item *</label>
+          <select id="fItem" required>
+            <option value="">— Select an item —</option>
+          </select>
+        </div>
+        <div class="f-3">
+          <div class="f-group">
+            <label for="fSize">Size *</label>
+            <select id="fSize" required>
+              <option value="">— Select a size —</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="fColour">Colour *</label>
+            <select id="fColour" required>
+              <option value="">— Select a colour —</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="fQty">Quantity *</label>
+            <input type="number" id="fQty" value="1" min="1" max="20" required />
+          </div>
+        </div>
+        <div class="pdpa-row">
+          <input type="checkbox" id="fPdpa" required />
+          <label for="fPdpa">
+            <strong>PDPA Consent:</strong> I consent to Mốt Studio recording my name, email, and item selection for pre-order drop updates. No upfront payment required.
+          </label>
+        </div>
+        <button type="submit" id="submitBtn" class="btn-dark" disabled>Join Drop List</button>
+        <div id="submitStatus" class="msg"></div>
+      </form>
+    </div>
+  </section>
+</div>
 
-      function updateImpactCalculation() {
-        const rawValue = preorderInput.value.trim();
-        const count = Number(rawValue);
+<footer>
+  © 2026 MỐT STUDIO · hello@motstudio.sg · @motstudio.sg
+</footer>
 
-        if (!rawValue || Number.isNaN(count) || count < 1 || !Number.isInteger(count)) {
-          calcError.classList.remove('hidden');
-          preorderInput.setAttribute('aria-invalid', 'true');
-          return;
-        }
+<script>
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzPvAFHmNw90TSCizjzl1D6D4UtV3BjANsxq4LmTx6s-oubP-u7z-TbWhZ4vt8MqXS__A/exec';
 
-        calcError.classList.add('hidden');
-        preorderInput.removeAttribute('aria-invalid');
+  const items = [
+    {
+      id: 'saigon-tee',
+      name: 'Saigon Heritage Oversized Tee',
+      price: 32,
+      priceLabel: 'S$32.00',
+      img: 'Saigon Heritage Oversized Tee.PNG',
+      desc: 'Heavyweight yet breathable 220 gsm combed cotton, relaxed drop-shoulder fit, Vietnamese lacquer-inspired back print. Colors: Ivory, Navy.',
+      specs: '10% student discount eligible or pair in the S$80.00 Street Fit Bundle.',
+      sizes: ['S', 'M', 'L', 'XL'],
+      colours: ['Ivory', 'Navy']
+    },
+    {
+      id: 'lotus-tee',
+      name: 'Lotus Camo Boxy Tee',
+      price: 35,
+      priceLabel: 'S$35.00',
+      img: 'Lotus Camo Boxy Tee.PNG',
+      desc: 'Lightweight 210 gsm breathable cotton blend featuring a subtle sage camouflage pattern with an embroidered Vietnamese lotus motif.',
+      specs: 'Airy 210 gsm weave for 32°C weather; 10% student discount or Street Fit Bundle eligible.',
+      sizes: ['S', 'M', 'L', 'XL'],
+      colours: ['Sage', 'Ivory', 'Navy']
+    },
+    {
+      id: 'hanoi-hoodie',
+      name: 'Hanoi Street Lightweight Hoodie',
+      price: 58,
+      priceLabel: 'S$58.00',
+      img: 'Hanoi Street Lightweight Hoodie.PNG',
+      desc: 'Breathable 280 gsm French terry fabric suited for air-conditioned spaces and cool evenings without overheating, with terracotta accent stitching details.',
+      specs: '10% student discount eligible (S$52.20 after discount with .edu.sg verification).',
+      sizes: ['S', 'M', 'L', 'XL'],
+      colours: ['Navy', 'Sage', 'Terracotta']
+    },
+    {
+      id: 'mekong-jeans',
+      name: 'Mekong Wide-Leg Baggy Jeans',
+      price: 55,
+      priceLabel: 'S$55.00',
+      img: 'Mekong Wide-Leg Baggy Jeans.PNG',
+      desc: '11 oz lightweight washed denim designed for all-day comfort in tropical weather, featuring contrast stitching and subtle Vietnamese wave pocket embroidery.',
+      specs: 'Wide-leg cut; 10% student discount eligible or pair in the S$80.00 Street Fit Bundle.',
+      sizes: ['28', '30', '32', '34'],
+      colours: ['Washed Indigo', 'Charcoal']
+    },
+    {
+      id: 'bundle',
+      name: 'Street Fit Bundle',
+      price: 80,
+      priceLabel: 'S$80.00',
+      img: 'Street Fit Bundle.PNG',
+      desc: 'Any 1 Oversized Tee (Saigon Heritage Tee S$32.00 or Lotus Camo Boxy Tee S$35.00) + 1 Mekong Wide-Leg Baggy Jeans (S$55.00). Qualifies automatically for free Singapore standard courier delivery.',
+      specs: 'Selectable sizes; cannot be combined or stacked with the 10% student discount or other promo codes.',
+      sizes: ['Top S / 28', 'Top M / 30', 'Top L / 32', 'Top XL / 34'],
+      colours: ['Ivory Tee + Indigo', 'Navy Tee + Charcoal']
+    }
+  ];
 
-        const packagingUnits = count;
-        const deadstockAvoided = Math.round(count * 0.15);
+  const picked = {};
+  items.forEach(it => {
+    picked[it.id] = { size: it.sizes[0], colour: it.colours[0] };
+  });
 
-        packagingOutput.textContent = `${packagingUnits.toLocaleString()} ${packagingUnits === 1 ? 'unit' : 'units'}`;
-        deadstockOutput.textContent = `${deadstockAvoided.toLocaleString()} ${deadstockAvoided === 1 ? 'item' : 'items'}`;
-      }
+  const topGrid = document.getElementById('topThreeGrid');
+  const bottomGrid = document.getElementById('bottomTwoGrid');
+  const fItem = document.getElementById('fItem');
+  const fSize = document.getElementById('fSize');
+  const fColour = document.getElementById('fColour');
+  const submitBtn = document.getElementById('submitBtn');
+  const summaryEl = document.getElementById('selectedSummary');
 
-      if (impactForm) {
-        impactForm.addEventListener('submit', (event) => {
-          event.preventDefault();
-          updateImpactCalculation();
-        });
-      }
+  function updateSubmitState() {
+    const ready = Boolean(fItem.value && fSize.value);
+    submitBtn.disabled = !ready;
+    if (ready) {
+      const it = items.find(x => x.name === fItem.value);
+      summaryEl.textContent = `Selected: ${it.name} · Size: ${fSize.value} · Colour: ${fColour.value || 'Not chosen'} · ${it.priceLabel}`;
+    } else {
+      summaryEl.textContent = 'Please select an item and size to enable sign-up.';
+    }
+  }
 
-      const faqTriggers = document.querySelectorAll('.faq-trigger');
-      faqTriggers.forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-          const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-          const panel = trigger.closest('div').querySelector('.faq-panel');
-          const icon = trigger.querySelector('.faq-icon');
+  function populateDropdownsForItem(itemName, chosenSize, chosenColour) {
+    const it = items.find(x => x.name === itemName);
+    fSize.innerHTML = '<option value="">— Select a size —</option>';
+    fColour.innerHTML = '<option value="">— Select a colour —</option>';
 
-          trigger.setAttribute('aria-expanded', String(!isExpanded));
-          if (panel) {
-            panel.classList.toggle('hidden', isExpanded);
-          }
-          if (icon) {
-            icon.textContent = isExpanded ? '+' : '−';
-          }
-        });
+    if (it) {
+      it.sizes.forEach(s => {
+        const o = document.createElement('option');
+        o.value = s;
+        o.textContent = s;
+        fSize.appendChild(o);
       });
-
-      const reserveButtons = document.querySelectorAll('.reserve-btn');
-      const messageField = document.getElementById('user-message');
-      const contactSection = document.getElementById('contact');
-      const selectedBanner = document.getElementById('selected-item-banner');
-      const selectedItemName = document.getElementById('selected-item-name');
-
-      reserveButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const itemName = btn.getAttribute('data-item') || '';
-          const sizeSelectId = btn.getAttribute('data-size-select');
-          const bundleTeeId = btn.getAttribute('data-bundle-tee');
-          const bundleJeansId = btn.getAttribute('data-bundle-jeans');
-
-          if (bundleTeeId && bundleJeansId) {
-            const teeVal = document.getElementById(bundleTeeId)?.value || '';
-            const jeansVal = document.getElementById(bundleJeansId)?.value || '';
-            selectedSize = `${teeVal}, ${jeansVal}`;
-          } else if (sizeSelectId) {
-            selectedSize = document.getElementById(sizeSelectId)?.value || '';
-          } else {
-            selectedSize = '';
-          }
-
-          selectedItem = itemName;
-
-          if (selectedBanner && selectedItemName && itemName) {
-            selectedItemName.textContent = selectedSize ? `${itemName} — Size: ${selectedSize}` : itemName;
-            selectedBanner.classList.remove('hidden');
-          }
-          if (messageField && itemName) {
-            messageField.value = `Hi Mốt Studio! I'd like to register pre-order interest for ${itemName}. Preferred size: ${selectedSize}`;
-          }
-          if (contactSection) {
-            contactSection.scrollIntoView({ behavior: 'smooth' });
-            setTimeout(() => {
-              document.getElementById('user-name')?.focus();
-            }, 450);
-          }
-        });
+      it.colours.forEach(c => {
+        const o = document.createElement('option');
+        o.value = c;
+        o.textContent = c;
+        fColour.appendChild(o);
       });
+      if (chosenSize) fSize.value = chosenSize;
+      if (chosenColour) fColour.value = chosenColour;
+    }
+    updateSubmitState();
+  }
 
-      const signupForm = document.getElementById('signup-form');
-      const formFeedback = document.getElementById('form-feedback');
+  items.forEach((it, index) => {
+    const opt = document.createElement('option');
+    opt.value = it.name;
+    opt.textContent = `${it.name} — ${it.priceLabel}`;
+    fItem.appendChild(opt);
 
-      if (signupForm && formFeedback) {
-        signupForm.addEventListener('submit', async (event) => {
-          event.preventDefault();
+    if (index < 4) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div>
+          <img src="${encodeURI(it.img)}" alt="${it.name}" class="card-img" />
+          <div class="card-body">
+            <div>
+              <div class="price-size-row">
+                <span class="badge-price">${it.priceLabel}</span>
+                <div class="size-chips" id="sz-${it.id}">
+                  ${it.sizes.map((s, i) =>
+                    `<button type="button" class="chip ${i === 0 ? 'active' : ''}" onclick="setSize('${it.id}','${s}',this)">${s}</button>`
+                  ).join('')}
+                </div>
+              </div>
+              <h3 class="card-title">${it.name}</h3>
+              <p class="card-desc">${it.desc}</p>
+              <div class="colour-row">
+                <span class="colour-label">COLOUR (TAP TO PICK)</span>
+                <div class="colour-chips" id="col-${it.id}">
+                  ${it.colours.map((c, i) =>
+                    `<button type="button" class="chip ${i === 0 ? 'active' : ''}" onclick="setColour('${it.id}','${c}',this)">${c}</button>`
+                  ).join('')}
+                </div>
+              </div>
+              <div class="specs-box">
+                <span class="specs-label">SPECS & PERKS</span>
+                <div class="specs-text">${it.specs}</div>
+              </div>
+            </div>
+            <button type="button" class="reg-btn" onclick="autofillItem('${it.id}')">REGISTER PRE-ORDER INTEREST</button>
+          </div>
+        </div>
+      `;
+      if (index < 3) topGrid.appendChild(card);
+      else bottomGrid.appendChild(card);
+    } else {
+      const bundleCard = document.createElement('div');
+      bundleCard.className = 'bundle-card';
+      bundleCard.innerHTML = `
+        <div>
+          <img src="${encodeURI(it.img)}" alt="${it.name}" class="bundle-img" />
+          <div class="bundle-body">
+            <div class="bundle-top">
+              <span class="bundle-pill">S$80.00 · SAVE UP TO S$7.00</span>
+              <span class="save-badge">TEES S–XL · JEANS 28–34</span>
+            </div>
+            <h3 class="bundle-title">${it.name}</h3>
+            <p class="bundle-desc">${it.desc}</p>
+            <div class="bundle-controls">
+              <div>
+                <span class="colour-label" style="color:#fff;">SIZE COMBO</span>
+                <div class="size-chips" id="sz-${it.id}">
+                  ${it.sizes.map((s, i) =>
+                    `<button type="button" class="chip ${i === 0 ? 'active' : ''}" onclick="setSize('${it.id}','${s}',this)">${s}</button>`
+                  ).join('')}
+                </div>
+              </div>
+              <div>
+                <span class="colour-label" style="color:#fff;">COLOUR COMBO</span>
+                <div class="colour-chips" id="col-${it.id}">
+                  ${it.colours.map((c, i) =>
+                    `<button type="button" class="chip ${i === 0 ? 'active' : ''}" onclick="setColour('${it.id}','${c}',this)">${c}</button>`
+                  ).join('')}
+                </div>
+              </div>
+            </div>
+            <button type="button" class="reg-btn" onclick="autofillItem('${it.id}')">REGISTER PRE-ORDER INTEREST</button>
+          </div>
+        </div>
+      `;
+      bottomGrid.appendChild(bundleCard);
+    }
+  });
 
-          const nameVal = document.getElementById('user-name').value.trim();
-          const emailVal = document.getElementById('user-email').value.trim();
-          const messageVal = document.getElementById('user-message').value.trim();
-          const pdpaChecked = document.getElementById('pdpa-consent').checked;
-          const submitBtn = signupForm.querySelector('button[type="submit"]');
+  function setSize(id, val, el) {
+    picked[id].size = val;
+    document.querySelectorAll(`#sz-${id} .chip`).forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
 
-          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function setColour(id, val, el) {
+    picked[id].colour = val;
+    document.querySelectorAll(`#col-${id} .chip`).forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
 
-          formFeedback.classList.remove('hidden', 'bg-sage', 'border-navy', 'text-navy', 'bg-terracotta', 'text-ivory');
+  function autofillItem(id) {
+    const it = items.find(x => x.id === id);
+    const sel = picked[id];
+    fItem.value = it.name;
+    populateDropdownsForItem(it.name, sel.size, sel.colour);
+    document.getElementById('join').scrollIntoView({ behavior: 'smooth' });
+  }
 
-          if (!nameVal || !emailVal || !emailPattern.test(emailVal) || !messageVal) {
-            formFeedback.textContent = 'Please complete your name, a valid email address, and your message before submitting.';
-            formFeedback.classList.add('bg-navy', 'border-navy', 'text-ivory');
-            return;
-          }
+  fItem.addEventListener('change', () => populateDropdownsForItem(fItem.value));
+  fSize.addEventListener('change', updateSubmitState);
+  fColour.addEventListener('change', updateSubmitState);
 
-          if (!pdpaChecked) {
-            formFeedback.textContent = 'Please tick the PDPA consent checkbox so we can respond and send drop waitlist updates.';
-            formFeedback.classList.add('bg-navy', 'border-navy', 'text-ivory');
-            return;
-          }
+  const batchQty = document.getElementById('batchQty');
+  batchQty.addEventListener('input', () => {
+    const n = Math.max(0, parseInt(batchQty.value || '0', 10));
+    document.getElementById('outMailers').textContent = n;
+    document.getElementById('outDeadstock').textContent = Math.round(n * 0.15);
+  });
 
-          const payload = {
-            name: nameVal,
-            email: emailVal,
-            item: selectedItem,
-            size: selectedSize,
-            message: messageVal,
-            pdpa_consent: pdpaChecked
-          };
+  document.getElementById('sheetForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = document.getElementById('submitStatus');
 
-          if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Submitting...';
-          }
+    if (!fItem.value || !fSize.value) {
+      status.style.color = '#A62C2B';
+      status.textContent = 'Please select both an item and a size before signing up.';
+      return;
+    }
 
-          try {
-            await fetch(GOOGLE_SCRIPT_URL, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
+    const chosen = items.find(x => x.name === fItem.value);
+    const payload = {
+      name: document.getElementById('fName').value.trim(),
+      email: document.getElementById('fEmail').value.trim(),
+      item: fItem.value,
+      size: fSize.value,
+      colour: fColour.value || 'Not specified',
+      price: chosen ? chosen.priceLabel : '',
+      quantity: document.getElementById('fQty').value,
+      pdpa: document.getElementById('fPdpa').checked
+    };
 
-            formFeedback.textContent = `Cảm ơn, ${nameVal}! You're on the Mốt Studio SG drop list (no payment charged). We'll reply to ${emailVal} soon.`;
-            formFeedback.classList.add('bg-ivory', 'border-navy', 'text-navy');
-            selectedItem = '';
-            selectedSize = '';
-            if (selectedBanner) {
-              selectedBanner.classList.add('hidden');
-            }
-            signupForm.reset();
-          } catch (err) {
-            formFeedback.textContent = 'Could not submit right now. Please try again or email hello@motstudio.sg.';
-            formFeedback.classList.add('bg-terracotta', 'border-navy', 'text-ivory');
-          } finally {
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.textContent = 'Join Drop List (No Payment Required)';
-            }
-          }
-        });
-      }
-    });
-  </script>
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    status.textContent = '';
 
-  <!-- Voiceflow Chatbot Widget -->
-  <script type="text/javascript">
-    (function(d, t) {
-      var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
-      v.onload = function() {
-        window.voiceflow.chat.load({
-          verify: { projectID: '6b0c530500910abf493b9ac6' },
-          url: 'https://general-runtime.voiceflow.com',
-          voice: {
-            url: 'https://runtime-api.voiceflow.com'
-          }
-        });
-      };
-      v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs';
-      v.type = 'text/javascript';
-      s.parentNode.insertBefore(v, s);
-    })(document, 'script');
-  </script>
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      status.style.color = '#1E5631';
+      status.textContent = '✓ Saved! Sent to Mot_Studio_Preorders.';
+      e.target.reset();
+      populateDropdownsForItem('');
+    } catch (err) {
+      status.style.color = '#A62C2B';
+      status.textContent = 'Could not submit right now. Please try again.';
+    } finally {
+      submitBtn.textContent = 'Join Drop List';
+      updateSubmitState();
+    }
+  });
+</script>
 </body>
 </html>
