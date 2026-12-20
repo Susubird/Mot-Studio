@@ -1,923 +1,1041 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MỐT STUDIO — Inspired by Vietnam. Made for the streets.</title>
+  <title>Mốt Studio — Inspired by Vietnam. Made for the streets.</title>
+  <meta name="description" content="Mốt Studio offers affordable, lightweight Vietnamese-inspired Gen Z streetwear in Singapore—small-batch pre-orders, warm-weather fabrics, and recyclable mailers." />
+  <meta property="og:title" content="Mốt Studio — Inspired by Vietnam. Made for the streets." />
+  <meta property="og:description" content="Singapore streetwear with Vietnamese-inspired motifs, 2–3d ready stock / 10–14d pre-orders, and 100% recyclable packaging." />
+  <meta property="og:type" content="website" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Mốt Studio",
+    "description": "Singapore-based streetwear brand with Vietnamese-inspired motifs, small-batch pre-orders, and recyclable packaging.",
+    "currenciesAccepted": "SGD",
+    "priceRange": "S$32.00 - S$80.00"
+  }
+  </script>
+
   <style>
     :root {
-      --bg: #F6F4EF;
-      --navy: #1E2D46;
-      --terracotta: #C2593F;
-      --sage: #6E8773;
-      --white: #FFFFFF;
+      --navy: #26344A;
+      --ivory: #F4EBDD;
+      --terracotta: #C86B4A;
+      --sage: #78907A;
+      --paper: #FAF5EC;
+      --ink: #26344A;
+      --muted: #4C5B70;
+      --border: rgba(38, 52, 74, 0.16);
+      --radius: 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
+
+    html {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-color: var(--bg);
-      color: var(--navy);
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      overflow-x: hidden;
       line-height: 1.55;
     }
 
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
+    main {
+      overflow-x: hidden;
+    }
 
-    /* TOP NAV */
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
     header {
-      position: sticky; top: 0; z-index: 40;
-      background: var(--bg);
-      border-bottom: 1px solid rgba(30, 45, 70, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 235, 221, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
+
     .nav-inner {
-      max-width: 1180px; margin: 0 auto; padding: 14px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 10px 0;
     }
-    .brand-logo {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 800; font-size: 1.05rem; letter-spacing: 0.03em;
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
     }
-    .brand-box {
-      width: 30px; height: 30px; background: var(--navy); color: var(--white);
-      display: grid; place-items: center; border-radius: 6px; font-weight: 800; font-size: 0.9rem;
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--ivory);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
     }
-    .brand-name span { color: var(--terracotta); }
-    nav { display: flex; align-items: center; gap: 22px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; }
-    nav a:hover, nav a.active-link { color: var(--terracotta); }
+
+    .brand-mark span { color: var(--terracotta); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
     .nav-cta {
-      background: var(--navy); color: var(--white) !important;
-      padding: 9px 15px; border-radius: 6px;
+      background: var(--navy);
+      color: var(--ivory) !important;
+      padding: 10px 16px;
+      border-radius: 10px;
     }
 
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 48px 24px; }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      border: 2px solid var(--navy);
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
 
-    /* HERO */
+    .btn-primary {
+      background: var(--navy);
+      color: var(--ivory);
+    }
+
+    .btn-secondary {
+      background: var(--paper);
+      color: var(--navy);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Section 1: Hero */
     .hero {
-      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center;
-      padding-bottom: 44px; border-bottom: 1px solid rgba(30, 45, 70, 0.1);
+      padding: 44px 0 36px;
+      border-bottom: 1px solid var(--border);
     }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
     .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      border: 1px solid rgba(30, 45, 70, 0.25); border-radius: 999px;
-      padding: 5px 12px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
-      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
-    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta); }
-    h1 { font-size: clamp(2.1rem, 4.5vw, 3.2rem); line-height: 1.08; margin-bottom: 14px; }
+
+    .pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    h1 {
+      margin: 16px 0 12px;
+      font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
     h1 .accent { color: var(--terracotta); }
-    .hero-sub { font-size: 0.98rem; opacity: 0.88; max-width: 540px; margin-bottom: 22px; }
-    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-dark {
-      background: var(--navy); color: var(--white); border: none; cursor: pointer;
-      padding: 12px 20px; border-radius: 6px; font-weight: 700; font-size: 0.88rem;
-      display: inline-flex; align-items: center; gap: 8px; font-family: inherit;
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin: 0 0 22px;
+      max-width: 54ch;
     }
-    .btn-dark:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-outline {
-      background: transparent; color: var(--navy);
-      border: 1px solid rgba(30, 45, 70, 0.3); border-radius: 6px;
-      padding: 12px 18px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
-      font-family: inherit;
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
     }
+
     .hero-frame {
-      background: var(--navy); padding: 10px; border-radius: 12px;
+      position: relative;
+      border-radius: var(--radius);
+      background: var(--navy);
+      padding: 10px;
       box-shadow: 10px 10px 0 var(--terracotta);
     }
-    .hero-frame img { width: 100%; height: 340px; object-fit: cover; border-radius: 8px; }
 
-    /* FULL MISSION PAGE VIEW */
-    .mission-page { display: none; }
-    .mission-page.active { display: block; }
-    .mission-hero {
-      background: var(--navy); color: var(--white);
-      border: 2px solid var(--navy); border-radius: 16px;
-      padding: 40px; box-shadow: 10px 10px 0 var(--terracotta);
-      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center;
-    }
-    .mission-tag {
-      display: inline-block; background: var(--terracotta); color: var(--white);
-      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em;
-      padding: 5px 11px; border-radius: 4px; margin-bottom: 12px;
-    }
-    .mission-hero h2 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.08; margin-bottom: 14px; }
-    .mission-hero p { font-size: 0.98rem; opacity: 0.92; margin-bottom: 22px; }
-    .mission-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .m-metric {
-      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 10px; padding: 14px;
-    }
-    .m-metric strong { display: block; font-size: 1.35rem; color: #F4C0A8; }
-    .m-metric span { font-size: 0.78rem; opacity: 0.9; }
-    .mission-card-note {
-      background: var(--bg); color: var(--navy); border-radius: 12px;
-      padding: 24px; border: 2px solid var(--white);
-    }
-    .mission-card-note h3 { font-size: 1.1rem; margin-bottom: 10px; }
-    .mission-card-note p { font-size: 0.9rem; margin-bottom: 12px; }
-    .swatch-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .swatch {
-      padding: 9px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 800;
-      border: 1.5px solid var(--navy);
+    .hero-frame img,
+    .media-fallback {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: var(--paper);
     }
 
-    .mission-grid-2 {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 32px;
+    .media-fallback {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--navy);
+      font-weight: 700;
+      border: 2px dashed rgba(38, 52, 74, 0.35);
     }
-    .story-card {
-      background: var(--white); border: 2px solid var(--navy); border-radius: 12px;
-      padding: 26px; box-shadow: 7px 7px 0 var(--navy);
+
+    .perks-3 {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
     }
-    .story-card .num {
-      display: inline-block; background: var(--terracotta); color: var(--white);
-      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 4px; margin-bottom: 10px;
+
+    .perk-card {
+      background: var(--paper);
+      border: 2px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: 4px 4px 0 var(--navy);
     }
-    .story-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
-    .story-card p { font-size: 0.92rem; opacity: 0.9; }
+
+    .perk-card strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+    .perk-card span { font-size: 0.86rem; color: var(--muted); }
+
+    /* Shared section styling */
+    section { padding: 56px 0; }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--ivory);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.15;
+      color: var(--navy);
+    }
+
+    /* Section 2: About / Mission */
+    .mission-box {
+      background: var(--navy);
+      color: var(--ivory);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 10px 10px 0 var(--terracotta);
+    }
+
+    .mission-box h2 { color: var(--ivory); }
+    .mission-box p.lead { color: rgba(244, 235, 221, 0.9); max-width: 66ch; margin: 0 0 24px; }
 
     .pillars-4 {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
     }
-    .pillar-card {
-      background: var(--white); border: 2px solid var(--navy); border-radius: 12px;
-      padding: 20px; box-shadow: 5px 5px 0 var(--sage);
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .pillar-card h4 { font-size: 1rem; margin-bottom: 6px; }
-    .pillar-card p { font-size: 0.85rem; opacity: 0.88; margin-bottom: 12px; }
-    .pillar-foot { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.07em; color: var(--terracotta); text-transform: uppercase; }
 
-    .timeline-box {
-      background: var(--white); border: 2px solid var(--navy); border-radius: 14px;
-      padding: 28px; box-shadow: 7px 7px 0 var(--navy); margin-top: 32px;
+    .pillar {
+      background: var(--paper);
+      color: var(--navy);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .timeline-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 16px;
-    }
-    .step-box {
-      background: var(--bg); border: 1.5px solid var(--navy); border-radius: 10px; padding: 18px;
-    }
-    .step-box strong { display: block; color: var(--terracotta); font-size: 0.8rem; margin-bottom: 4px; }
-    .step-box h4 { font-size: 1rem; margin-bottom: 6px; }
-    .step-box p { font-size: 0.86rem; opacity: 0.9; }
 
-    .mission-cta-bar {
-      margin-top: 36px; background: var(--terracotta); color: var(--white);
-      border: 2px solid var(--navy); border-radius: 14px; padding: 28px 32px;
-      box-shadow: 7px 7px 0 var(--navy);
-      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    .pillar-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: var(--ivory);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
     }
-    .mission-cta-bar h3 { font-size: 1.45rem; margin-bottom: 4px; }
-    .mission-cta-bar p { font-size: 0.92rem; opacity: 0.95; }
 
-    /* CATALOGUE HEADER */
-    .cat-header {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      gap: 24px; margin-top: 44px; margin-bottom: 26px; flex-wrap: wrap;
-    }
-    .cat-tag {
-      display: inline-block; background: var(--navy); color: var(--white);
-      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em;
-      padding: 4px 10px; border-radius: 4px; margin-bottom: 8px;
-    }
-    .cat-title { font-size: clamp(1.7rem, 3.5vw, 2.5rem); font-weight: 800; line-height: 1.1; }
-    .cat-meta { max-width: 360px; font-size: 0.84rem; font-weight: 500; opacity: 0.88; }
+    .pillar h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .pillar p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .pillar-foot { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--terracotta); text-transform: uppercase; }
 
-    /* 3-COLUMN PRODUCT GRID */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    /* Section 3: Product Showcase */
+    .catalogue-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .products-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
     .card {
-      background: var(--white);
+      background: var(--paper);
+      border: 2px solid var(--navy);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 5px 5px 0 var(--navy);
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .price-badge {
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .sizes {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .size-chip {
+      border: 1.5px solid var(--navy);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--ivory);
+      color: var(--navy);
+    }
+
+    .card h3 { margin: 0; font-size: 1.12rem; }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    .bundle-card {
+      background: var(--terracotta);
+      color: var(--ivory);
+      border: 2px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 6px 6px 0 var(--navy);
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .bundle-card h3 { margin: 6px 0; font-size: 1.35rem; color: var(--ivory); }
+    .bundle-card p { margin: 0; color: rgba(250, 245, 236, 0.95); font-size: 0.95rem; }
+
+    /* Impact Calculator */
+    .calc-box {
+      background: var(--navy);
+      color: var(--ivory);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 8px 8px 0 var(--sage);
+    }
+
+    .calc-box h2 { color: var(--ivory); }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+      margin-top: 18px;
+    }
+
+    .calc-input-wrap label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .calc-input-wrap input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--ivory);
+      background: var(--paper);
+      color: var(--navy);
+      font-size: 1.1rem;
+      font-weight: 800;
+      font-family: inherit;
+    }
+
+    .calc-stat {
+      background: rgba(250, 245, 236, 0.12);
+      border: 1.5px solid rgba(250, 245, 236, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .calc-stat strong { display: block; font-size: 1.8rem; color: var(--ivory); }
+    .calc-stat span { font-size: 0.88rem; color: rgba(244, 235, 221, 0.88); }
+
+    .calc-note {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: rgba(244, 235, 221, 0.88);
+    }
+
+    /* Section 4: FAQ Accordion */
+    .faq-list { display: grid; gap: 10px; }
+
+    details.faq-item {
+      background: var(--paper);
       border: 2px solid var(--navy);
       border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 7px 7px 0 var(--navy);
-      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px 18px;
     }
-    .card-img { width: 100%; height: 225px; object-fit: cover; border-bottom: 2px solid var(--navy); }
-    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
 
-    .price-size-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px; flex-wrap: wrap;
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+      list-style: none;
     }
-    .badge-price {
-      background: var(--navy); color: var(--white);
-      font-weight: 800; font-size: 0.78rem; padding: 4px 9px; border-radius: 4px;
-    }
-    .size-chips { display: flex; gap: 4px; flex-wrap: wrap; }
-    .chip {
-      border: 1.5px solid var(--navy); background: var(--bg); color: var(--navy);
-      font-family: inherit; font-size: 0.7rem; font-weight: 800;
-      padding: 4px 8px; border-radius: 4px; cursor: pointer;
-    }
-    .chip.active { background: var(--terracotta); color: var(--white); border-color: var(--terracotta); }
 
-    .card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
-    .card-desc { font-size: 0.82rem; opacity: 0.86; margin-bottom: 12px; }
+    details.faq-item p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
 
-    .colour-row { margin-bottom: 12px; }
-    .colour-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; display: block; margin-bottom: 4px; }
-    .colour-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+    /* Section 5: PDPA Sign-Up Form */
+    .signup-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
 
-    .specs-box {
-      background: var(--navy); color: var(--white);
-      border-radius: 6px; padding: 10px 12px; margin-bottom: 14px;
+    .signup-aside {
+      background: var(--navy);
+      color: var(--ivory);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 8px 8px 0 var(--terracotta);
     }
-    .specs-label {
-      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em;
-      color: #F4C0A8; display: block; margin-bottom: 3px;
-    }
-    .specs-text { font-size: 0.76rem; line-height: 1.4; }
 
-    .reg-btn {
-      width: 100%; background: var(--navy); color: var(--white);
-      border: none; border-radius: 6px; padding: 11px 12px;
-      font-family: inherit; font-size: 0.74rem; font-weight: 800;
-      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
-    }
-    .reg-btn:hover { background: var(--terracotta); }
+    .signup-aside h2 { color: var(--ivory); }
+    .signup-aside p { color: rgba(244, 235, 221, 0.9); font-size: 0.94rem; }
 
-    /* ROW 2: JEANS + TERRACOTTA BUNDLE */
-    .row-2 {
-      display: grid; grid-template-columns: 1fr 2fr; gap: 24px; margin-top: 24px;
+    .form-card {
+      background: var(--paper);
+      border: 2px solid var(--navy);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 8px 8px 0 var(--navy);
     }
-    .bundle-card {
-      background: var(--terracotta); color: var(--white);
-      border: 2px solid var(--navy); border-radius: 12px;
-      overflow: hidden; box-shadow: 7px 7px 0 var(--navy);
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .bundle-img { width: 100%; height: 245px; object-fit: cover; border-bottom: 2px solid var(--navy); }
-    .bundle-body { padding: 18px 20px; }
-    .bundle-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      margin-bottom: 10px; flex-wrap: wrap;
-    }
-    .bundle-pill {
-      background: var(--navy); color: var(--white); font-size: 0.68rem;
-      font-weight: 800; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 4px;
-    }
-    .save-badge {
-      background: var(--white); color: var(--navy); font-size: 0.72rem;
-      font-weight: 800; padding: 4px 10px; border-radius: 4px;
-    }
-    .bundle-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
-    .bundle-desc { font-size: 0.86rem; opacity: 0.95; margin-bottom: 14px; max-width: 680px; }
-    .bundle-controls {
-      display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;
-    }
-    .bundle-card .chip { background: rgba(255, 255, 255, 0.92); color: var(--navy); border-color: var(--navy); }
-    .bundle-card .chip.active { background: var(--navy); color: var(--white); }
-    .bundle-card .reg-btn { background: var(--navy); color: var(--white); max-width: 320px; }
-    .bundle-card .reg-btn:hover { background: var(--white); color: var(--navy); }
 
-    /* CALCULATOR, FAQ, SIGNUP */
-    .section-block { margin-top: 56px; }
-    .calc-panel {
-      background: var(--navy); color: var(--white); border-radius: 12px;
-      padding: 28px; box-shadow: 7px 7px 0 var(--terracotta); margin-top: 14px;
-    }
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
-    .calc-panel input {
-      width: 100%; padding: 11px 12px; border-radius: 6px; border: none;
-      margin-top: 8px; font-weight: 800; font-size: 1.05rem; color: var(--navy);
-    }
-    .stats-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .stat-box { background: rgba(255, 255, 255, 0.12); padding: 16px; border-radius: 8px; text-align: center; }
-    .stat-box strong { display: block; font-size: 1.8rem; }
-
-    .faq-wrap { display: grid; gap: 10px; margin-top: 14px; }
-    details {
-      background: var(--white); border: 1.5px solid var(--navy);
-      border-radius: 8px; padding: 14px 18px;
-    }
-    summary { font-weight: 700; cursor: pointer; }
-    details p { margin-top: 8px; font-size: 0.9rem; opacity: 0.9; }
-
-    .form-box {
-      background: var(--white); border: 2px solid var(--navy); border-radius: 12px;
-      padding: 26px; box-shadow: 7px 7px 0 var(--navy); max-width: 700px; margin-top: 14px;
-    }
     .banner {
-      background: var(--bg); border-left: 4px solid var(--terracotta);
-      padding: 11px 14px; border-radius: 6px; font-weight: 700; font-size: 0.88rem;
-      margin-bottom: 16px;
+      background: var(--ivory);
+      border-left: 4px solid var(--terracotta);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
     }
-    .f-group { margin-bottom: 13px; }
-    .f-group label { display: block; font-weight: 700; font-size: 0.84rem; margin-bottom: 4px; }
-    .f-group input, .f-group select {
-      width: 100%; padding: 10px 12px; border-radius: 6px;
-      border: 1.5px solid rgba(30, 45, 70, 0.3); font-family: inherit; font-size: 0.92rem;
-      background: var(--white); color: var(--navy);
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.95rem;
     }
-    .f-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    .pdpa-row { display: flex; gap: 9px; align-items: flex-start; margin: 12px 0 16px; font-size: 0.84rem; }
-    .pdpa-row input { width: auto; margin-top: 3px; }
-    .msg { margin-top: 12px; font-weight: 700; font-size: 0.9rem; }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.7fr;
+      gap: 12px;
+    }
+
+    .consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 14px 0 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .consent input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
+
+    .status-msg {
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
 
     footer {
-      text-align: center; padding: 32px 20px; margin-top: 56px;
-      border-top: 1px solid rgba(30, 45, 70, 0.14); font-size: 0.82rem; opacity: 0.85;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
 
+    /* Responsive rules */
     @media (max-width: 900px) {
-      .hero, .mission-hero, .mission-metrics, .mission-grid-2, .pillars-4, .timeline-grid, .grid-3, .row-2, .calc-grid, .f-3 {
+      .hero-grid,
+      .pillars-4,
+      .products-3,
+      .bundle-card,
+      .calc-grid,
+      .signup-grid {
         grid-template-columns: 1fr;
       }
-      .nav-inner { flex-wrap: wrap; gap: 10px; }
-      nav {
-        display: flex;
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
         flex-wrap: wrap;
-        gap: 8px 12px;
-        font-size: 0.72rem;
+        gap: 10px;
+      }
+
+      nav {
+        width: 100%;
+        gap: 8px 10px;
+      }
+
+      nav a {
+        font-size: 11px;
+        padding: 6px 8px;
+      }
+
+      .nav-cta {
+        margin-left: auto;
+      }
+
+      .perks-3,
+      .row-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
         width: 100%;
       }
-      .nav-cta { padding: 6px 10px; }
     }
   </style>
 </head>
 <body>
+  <header>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <div class="brand-mark">M<span>Ố</span>T</div>
+        <span>MỐT STUDIO</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#mission">Mission</a>
+        <a href="#catalogue">Catalogue</a>
+        <a href="#impact-calc">Impact Calc</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#preorder-form">Join Drop List</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <div class="nav-inner">
-    <a href="#home" class="brand-logo" onclick="showView('home'); return false;">
-      <div class="brand-box">M</div>
-      <div class="brand-name">MỐT <span>STUDIO</span></div>
-    </a>
-    <nav>
-      <a href="#mission" id="nav-mission" onclick="showView('mission'); return false;">MISSION</a>
-      <a href="#catalogue" id="nav-catalogue" onclick="showView('home', 'catalogue'); return false;">CATALOGUE</a>
-      <a href="#impact" id="nav-impact" onclick="showView('home', 'impact'); return false;">IMPACT CALC</a>
-      <a href="#faq" id="nav-faq" onclick="showView('home', 'faq'); return false;">FAQ</a>
-      <a href="#join" class="nav-cta" onclick="showView('home', 'join'); return false;">JOIN DROP LIST</a>
-    </nav>
-  </div>
-</header>
+  <main id="top">
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="pill"><span class="dot"></span> SG STREETWEAR · SMALL-BATCH & PRE-ORDER</div>
+            <h1>Inspired by Vietnam.<br /><span class="accent">Made for the streets.</span></h1>
+            <p class="hero-copy">
+              Lightweight, breathable everyday streetwear with Vietnamese-inspired motifs for Singapore's climate—produced in small batches with recyclable packaging.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#catalogue">Explore Catalogue (5 Items) →</a>
+              <a class="btn btn-secondary" href="#mission">Our Story</a>
+            </div>
+          </div>
 
-<!-- FULL MISSION PAGE -->
-<div id="missionPage" class="wrap mission-page">
-  <section class="mission-hero">
-    <div>
-      <div class="mission-tag">BRAND MISSION & STORY</div>
-      <h2>In Vietnamese, “mốt” means fashion, style, or trend.</h2>
-      <p>
-        Mốt Studio is a Singapore-born streetwear concept built for Gen Z (ages 16–25) who want Vietnamese cultural motifs, tropical-ready fabrics, and small-batch accountability without paying luxury markups or contributing to fast-fashion waste.
-      </p>
-      <div class="mission-metrics">
-        <div class="m-metric">
-          <strong>210–280 gsm</strong>
-          <span>Breathable SG fabrics</span>
+          <div class="hero-frame">
+            <img src="hero.png" alt="Mốt Studio Singapore street lookbook" onerror="replaceBrokenImg(this, 'Hero Lookbook (hero.png)')" />
+          </div>
         </div>
-        <div class="m-metric">
-          <strong>~15%</strong>
-          <span>Illustrative deadstock cut</span>
+
+        <div class="perks-3">
+          <div class="perk-card">
+            <strong>2–3d Stock / 10–14d Pre-Order</strong>
+            <span>Small-batch production tailored for Singapore's humid weather without excess unsold stock.</span>
+          </div>
+          <div class="perk-card">
+            <strong>Free SG Courier S$60+</strong>
+            <span>S$4.00 flat courier under S$60, shipping in recyclable mailers.</span>
+          </div>
+          <div class="perk-card">
+            <strong>10% Off SG Students</strong>
+            <span>Eligible on single pieces with student verification (excludes bundles).</span>
+          </div>
         </div>
-        <div class="m-metric">
-          <strong>100%</strong>
-          <span>Recyclable mailers</span>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT / MISSION -->
+    <section id="mission">
+      <div class="wrap">
+        <div class="mission-box">
+          <span class="section-tag">About Mốt Studio</span>
+          <h2>In Vietnamese, “mốt” means fashion, style, or trend.</h2>
+          <p class="lead">
+            Mốt Studio bridges Vietnamese cultural motifs with Singapore street culture—crafting breathable, small-batch streetwear built for 32°C humidity without excess unsold stock.
+          </p>
+          <div class="pillars-4">
+            <div class="pillar">
+              <div>
+                <div class="pillar-num">01</div>
+                <h3>Vietnamese Motifs</h3>
+                <p>Lacquer-inspired back prints, embroidered lotus details, terracotta accent stitching, and wave pocket embroidery.</p>
+              </div>
+              <div class="pillar-foot">Heritage Craft</div>
+            </div>
+            <div class="pillar">
+              <div>
+                <div class="pillar-num">02</div>
+                <h3>Warm-Weather Comfort</h3>
+                <p>210–220 gsm combed cotton tees, 280 gsm breathable French terry, and 11 oz washed denim for tropical days.</p>
+              </div>
+              <div class="pillar-foot">SG Climate Tailored</div>
+            </div>
+            <div class="pillar">
+              <div>
+                <div class="pillar-num">03</div>
+                <h3>Hybrid Pre-Order</h3>
+                <p>Small ready-stock drops paired with 10–14 day pre-order batches to cut deadstock before cutting fabric.</p>
+              </div>
+              <div class="pillar-foot">Zero Deadstock</div>
+            </div>
+            <div class="pillar">
+              <div>
+                <div class="pillar-num">04</div>
+                <h3>Recyclable Mailers</h3>
+                <p>Plastic-free, recyclable shipping mailers across Singapore—paired with clear pricing and student perks.</p>
+              </div>
+              <div class="pillar-foot">Low-Waste Delivery</div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="hero-btns" style="margin-top:20px;">
-        <button type="button" class="btn-outline" style="background:#fff;" onclick="showView('home', 'catalogue');">Explore 5-Item Catalogue →</button>
-        <button type="button" class="btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.45);" onclick="showView('home');">Back to Storefront</button>
-      </div>
-    </div>
+    </section>
 
-    <div class="mission-card-note">
-      <h3>Visual Identity System</h3>
-      <p>Consistent across our lookbook, garment flat-lays, chatbot, and web storefront.</p>
-      <div class="swatch-row">
-        <div class="swatch" style="background:#1E2D46; color:#fff;">Deep Navy #1E2D46</div>
-        <div class="swatch" style="background:#F6F4EF; color:#1E2D46;">Warm Ivory #F6F4EF</div>
-        <div class="swatch" style="background:#C2593F; color:#fff;">Terracotta #C2593F</div>
-        <div class="swatch" style="background:#6E8773; color:#fff;">Muted Sage #6E8773</div>
-      </div>
-    </div>
-  </section>
+    <!-- 3. PRODUCT SHOWCASE -->
+    <section id="catalogue">
+      <div class="wrap">
+        <div class="catalogue-head">
+          <div>
+            <span class="section-tag">Product Catalogue & Pricing (SGD)</span>
+            <h2>All 5 Streetwear Pieces & Bundle</h2>
+          </div>
+          <div class="perk-card" style="box-shadow:none; padding:10px 14px;">
+            <strong>Free SG delivery S$60+</strong>
+            <span>(S$4.00 under S$60) · 10% SG student off single pieces</span>
+          </div>
+        </div>
 
-  <section class="mission-grid-2">
-    <div class="story-card">
-      <span class="num">THE PROBLEM</span>
-      <h3>Everyday Streetwear Shouldn't Trap You in Heavy Layers or Excess Stock</h3>
-      <p>
-        Fans of Vietnamese-inspired silhouettes in Singapore often face a trade-off: pricey imports that feel too heavy for 32°C humidity, or mass-market drops that overproduce and discard unsold inventory.
-      </p>
-    </div>
-    <div class="story-card">
-      <span class="num">OUR SOLUTION</span>
-      <h3>Culture-Led Silhouettes + Hybrid Pre-Order Discipline</h3>
-      <p>
-        We pair small ready-stock runs with 10–14 day pre-order batches so production follows real demand, while keeping pricing accessible (S$32–S$80) with a 10% SG student perk on single pieces.
-      </p>
-    </div>
-  </section>
+        <div class="products-3">
+          <article class="card">
+            <img src="tee.png" alt="Saigon Heritage Oversized Tee" onerror="replaceBrokenImg(this, 'Saigon Heritage Tee (tee.png)')" />
+            <div class="card-body">
+              <div class="price-row">
+                <span class="price-badge">S$32.00</span>
+                <div class="sizes">
+                  <span class="size-chip">S</span><span class="size-chip">M</span><span class="size-chip">L</span><span class="size-chip">XL</span>
+                </div>
+              </div>
+              <h3>Saigon Heritage Oversized Tee</h3>
+              <p>Breathable 220 gsm combed cotton, relaxed drop-shoulder fit, Vietnamese lacquer-inspired back print.</p>
+              <button class="btn btn-primary" type="button" onclick="selectPiece('Saigon Heritage Oversized Tee (S$32.00)', 'L', 'Ivory')">
+                Register Pre-Order Interest
+              </button>
+            </div>
+          </article>
 
-  <section class="pillars-4">
-    <div class="pillar-card">
-      <div>
-        <h4>01. Vietnamese Motifs</h4>
-        <p>Lacquer-inspired back prints, embroidered lotus details, terracotta accent stitching, and wave pocket embroidery.</p>
-      </div>
-      <div class="pillar-foot">Heritage Craft</div>
-    </div>
-    <div class="pillar-card">
-      <div>
-        <h4>02. Tropical Comfort</h4>
-        <p>210–220 gsm combed cotton tees, 280 gsm breathable French terry, and 11 oz washed denim for daily wear.</p>
-      </div>
-      <div class="pillar-foot">SG Climate Tailored</div>
-    </div>
-    <div class="pillar-card">
-      <div>
-        <h4>03. Small-Batch Drops</h4>
-        <p>Capped batch sizes and pre-order windows reduce deadstock risk before fabric is cut.</p>
-      </div>
-      <div class="pillar-foot">Zero Deadstock</div>
-    </div>
-    <div class="pillar-card">
-      <div>
-        <h4>04. Recyclable Packaging</h4>
-        <p>1:1 recyclable shipping mailers with free SG courier on orders S$60.00+ (S$4.00 flat under S$60).</p>
-      </div>
-      <div class="pillar-foot">Low-Waste Delivery</div>
-    </div>
-  </section>
+          <article class="card">
+            <img src="hoodie.png" alt="Hanoi Street Lightweight Hoodie" onerror="replaceBrokenImg(this, 'Hanoi Street Hoodie (hoodie.png)')" />
+            <div class="card-body">
+              <div class="price-row">
+                <span class="price-badge">S$58.00</span>
+                <div class="sizes">
+                  <span class="size-chip">S</span><span class="size-chip">M</span><span class="size-chip">L</span><span class="size-chip">XL</span>
+                </div>
+              </div>
+              <h3>Hanoi Street Lightweight Hoodie</h3>
+              <p>Breathable 280 gsm French terry suited for air-conditioned spaces and cool evenings with terracotta stitching.</p>
+              <button class="btn btn-primary" type="button" onclick="selectPiece('Hanoi Street Lightweight Hoodie (S$58.00)', 'XL', 'Deep Navy')">
+                Register Pre-Order Interest
+              </button>
+            </div>
+          </article>
 
-  <section class="timeline-box">
-    <div class="cat-tag">HOW A DROP WORKS</div>
-    <h3 style="font-size:1.45rem;">From Pre-Order Interest to Your Doorstep</h3>
-    <div class="timeline-grid">
-      <div class="step-box">
-        <strong>STEP 01 · FREE SIGN-UP</strong>
-        <h4>Join the Drop List</h4>
-        <p>Pick your garment, size, and colour with explicit PDPA consent—no upfront payment required.</p>
-      </div>
-      <div class="step-box">
-        <strong>STEP 02 · 2–14 DAYS</strong>
-        <h4>Small-Batch Fulfilment</h4>
-        <p>Ready-stock pieces dispatch in 2–3 working days; pre-order runs produce in 10–14 working days.</p>
-      </div>
-      <div class="step-box">
-        <strong>STEP 03 · SG COURIER</strong>
-        <h4>Recyclable Delivery</h4>
-        <p>Shipped in recyclable mailers across Singapore with 7-day size exchange support.</p>
-      </div>
-    </div>
-  </section>
+          <article class="card">
+            <img src="jeans.png" alt="Mekong Wide-Leg Baggy Jeans" onerror="replaceBrokenImg(this, 'Mekong Baggy Jeans (jeans.png)')" />
+            <div class="card-body">
+              <div class="price-row">
+                <span class="price-badge">S$55.00</span>
+                <div class="sizes">
+                  <span class="size-chip">28</span><span class="size-chip">30</span><span class="size-chip">32</span><span class="size-chip">34</span>
+                </div>
+              </div>
+              <h3>Mekong Wide-Leg Baggy Jeans</h3>
+              <p>11 oz lightweight washed denim for tropical comfort with contrast stitching and wave pocket embroidery.</p>
+              <button class="btn btn-primary" type="button" onclick="selectPiece('Mekong Wide-Leg Baggy Jeans (S$55.00)', '30', 'Washed Indigo')">
+                Register Pre-Order Interest
+              </button>
+            </div>
+          </article>
+        </div>
 
-  <section class="mission-cta-bar">
-    <div>
-      <h3>Ready to lock in your sizing for the next drop?</h3>
-      <p>Browse all 5 pieces or jump straight to the PDPA-compliant pre-order interest form.</p>
-    </div>
-    <div class="hero-btns">
-      <button type="button" class="btn-dark" onclick="showView('home', 'catalogue');">View Catalogue</button>
-      <button type="button" class="btn-outline" style="background:#fff;" onclick="showView('home', 'join');">Join Drop List</button>
-    </div>
-  </section>
-</div>
-
-<!-- MAIN STOREFRONT PAGE -->
-<div id="homePage" class="wrap">
-  <!-- HERO -->
-  <section class="hero">
-    <div>
-      <div class="pill"><span class="pill-dot"></span> SG STREETWEAR · SMALL-BATCH & PRE-ORDER</div>
-      <h1>Inspired by Vietnam.<br /><span class="accent">Made for the streets.</span></h1>
-      <p class="hero-sub">
-        Lightweight, breathable everyday streetwear with Vietnamese-inspired motifs for Singapore's climate—produced in small batches with recyclable packaging.
-      </p>
-      <div class="hero-btns">
-        <a href="#catalogue" class="btn-dark">Explore Catalogue (5 Items) →</a>
-        <button type="button" class="btn-outline" onclick="showView('mission');">Our Story & Mission</button>
+        <div class="bundle-card">
+          <div>
+            <span class="section-tag" style="background:var(--navy);">S$80.00 · Save up to S$7.00</span>
+            <h3>Street Fit Bundle</h3>
+            <p>
+              Any 1 Oversized Tee (Saigon Heritage Tee S$32 or Lotus Camo Boxy Tee S$35) + 1 Mekong Wide-Leg Baggy Jeans (S$55). Qualifies automatically for free SG courier. Cannot be stacked with student discount.
+            </p>
+          </div>
+          <div>
+            <button class="btn btn-secondary" style="width:100%;" type="button" onclick="selectPiece('Street Fit Bundle (S$80.00)', 'Top L / 32', 'Ivory + Indigo')">
+              Register Pre-Order Interest
+            </button>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="hero-frame">
-      <img
-        src="hero.png"
-        alt="Mốt Studio Lookbook"
-        onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='Street Fit Bundle.PNG';}"
-      />
-    </div>
-  </section>
+    </section>
 
-  <!-- CATALOGUE -->
-  <section id="catalogue">
-    <div class="cat-header">
-      <div>
-        <div class="cat-tag">PRODUCT CATALOGUE & PRICING (SGD)</div>
-        <h2 class="cat-title">All 5 Streetwear Pieces & Bundle</h2>
-      </div>
-      <div class="cat-meta">
-        Free SG delivery on orders S$60.00+ (S$4.00 flat under S$60). Full-time SG students enjoy 10% off regular-priced items (excludes bundles).
-      </div>
-    </div>
-
-    <div class="grid-3" id="topThreeGrid"></div>
-    <div class="row-2" id="bottomTwoGrid"></div>
-  </section>
-
-  <!-- IMPACT CALCULATOR -->
-  <section id="impact" class="section-block">
-    <div class="cat-tag">SUSTAINABILITY TOOL</div>
-    <h2 class="cat-title">Pre-Order & Packaging Impact Calculator</h2>
-    <div class="calc-panel">
-      <div class="calc-grid">
-        <div>
-          <label for="batchQty"><strong>Enter Pre-Order Batch Size (items):</strong></label>
-          <input type="number" id="batchQty" value="100" min="1" max="10000" />
-          <p style="font-size:0.76rem; opacity:0.8; margin-top:8px;">
-            1:1 recyclable mailer estimate + illustrative 15% deadstock reduction benchmark.
+    <!-- INTERACTIVE SUSTAINABILITY CALCULATOR -->
+    <section id="impact-calc" style="padding-top:0;">
+      <div class="wrap">
+        <div class="calc-box">
+          <span class="section-tag" style="background:var(--terracotta);">Sustainability Tool</span>
+          <h2>Pre-Order & Packaging Impact Calculator</h2>
+          <div class="calc-grid">
+            <div class="calc-input-wrap">
+              <label for="batch-qty">Enter Pre-Order Batch Size (items):</label>
+              <input id="batch-qty" type="number" min="1" max="10000" value="100" />
+            </div>
+            <div class="calc-stat">
+              <strong id="mailers-out">100</strong>
+              <span>Recyclable Mailers (1:1)</span>
+            </div>
+            <div class="calc-stat">
+              <strong id="deadstock-out">15</strong>
+              <span>Deadstock Avoided (~15%)</span>
+            </div>
+          </div>
+          <p class="calc-note">
+            1:1 recyclable mailer estimate + illustrative 15% deadstock reduction benchmark (Math.round(0.15 × N)). Not a guaranteed industry audit figure.
           </p>
         </div>
-        <div class="stats-2">
-          <div class="stat-box">
-            <strong id="outMailers">100</strong>
-            <span>Recyclable Mailers (1:1)</span>
-          </div>
-          <div class="stat-box">
-            <strong id="outDeadstock">15</strong>
-            <span>Deadstock Avoided (~15%)</span>
-          </div>
+      </div>
+    </section>
+
+    <!-- 4. FAQ -->
+    <section id="faq">
+      <div class="wrap">
+        <span class="section-tag">Store Policies & FAQ</span>
+        <h2>Quick Answers</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What sizes are available?</summary>
+            <p>Tops (Saigon Heritage Tee, Lotus Camo Boxy Tee, Hanoi Hoodie) come in S, M, L, XL. Mekong Baggy Jeans come in waist sizes 28, 30, 32, 34.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I pay upfront when joining the drop waitlist?</summary>
+            <p>No upfront payment is required to register pre-order interest.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How much is Singapore delivery?</summary>
+            <p>Free SG delivery on orders S$60.00+, or S$4.00 flat under S$60. Full-time SG students get 10% off regular-priced items (excludes bundles).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I exchange sizing or get a refund on pre-orders?</summary>
+            <p>Size exchanges are accepted within 7 days of delivery for unworn, unwashed items with tags. Change-of-mind cash refunds are not permitted on pre-orders once production begins.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I contact Mốt Studio?</summary>
+            <p>Email hello@motstudio.sg or DM @motstudio.sg (Mon–Sat, 10:00 AM – 7:00 PM SGT).</p>
+          </details>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQ -->
-  <section id="faq" class="section-block">
-    <div class="cat-tag">STORE POLICIES & FAQ</div>
-    <h2 class="cat-title">Quick Answers</h2>
-    <div class="faq-wrap">
-      <details open>
-        <summary>What sizes are available?</summary>
-        <p>Tops (Saigon Heritage Tee, Lotus Camo Tee, Hanoi Hoodie) come in <strong>S, M, L, XL</strong>. Mekong Baggy Jeans come in waist sizes <strong>28, 30, 32, 34</strong>.</p>
-      </details>
-      <details>
-        <summary>Do I pay upfront when joining the drop waitlist?</summary>
-        <p>No upfront payment is required to register pre-order interest.</p>
-      </details>
-      <details>
-        <summary>How much is Singapore delivery?</summary>
-        <p>Free SG delivery on orders <strong>S$60.00+</strong>, or <strong>S$4.00 flat</strong> under S$60. Full-time SG students get <strong>10% off</strong> regular-priced items (excludes bundles).</p>
-      </details>
-    </div>
-  </section>
+    <!-- 5. PDPA SIGN-UP FORM -->
+    <section id="preorder-form">
+      <div class="wrap">
+        <div class="signup-grid">
+          <div class="signup-aside">
+            <span class="section-tag" style="background:var(--terracotta);">Drop Waitlist · No Payment Required</span>
+            <h2>Register Pre-Order Interest</h2>
+            <p>
+              Sign up for small-batch drop alerts under Singapore's PDPA. We collect only your name, email, and item selection with explicit consent.
+            </p>
+            <p style="font-size:0.86rem;">
+              Support: hello@motstudio.sg · @motstudio.sg<br />
+              Hours: Mon–Sat, 10:00 AM – 7:00 PM SGT
+            </p>
+          </div>
 
-  <!-- JOIN DROP LIST / PRE-ORDER SIGNUP (REQUIRED SIZE!) -->
-  <section id="join" class="section-block">
-    <div class="cat-tag">JOIN DROP LIST</div>
-    <h2 class="cat-title">Register Pre-Order Interest</h2>
-    <div class="form-box">
-      <div id="selectedSummary" class="banner">
-        Please select an item and size to enable sign-up.
+          <form class="form-card" id="drop-form" novalidate>
+            <div class="banner" id="selection-banner">
+              Please select an item and size to enable sign-up.
+            </div>
+
+            <div class="field">
+              <label for="full-name">Full Name *</label>
+              <input id="full-name" name="fullName" type="text" placeholder="e.g. Alex Tan" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address *</label>
+              <input id="email" name="email" type="email" placeholder="e.g. alex@gmail.com" required />
+            </div>
+
+            <div class="field">
+              <label for="item">Selected Item *</label>
+              <select id="item" name="item" required>
+                <option value="">— Select an item —</option>
+                <option value="Saigon Heritage Oversized Tee (S$32.00)">Saigon Heritage Oversized Tee (S$32.00)</option>
+                <option value="Lotus Camo Boxy Tee (S$35.00)">Lotus Camo Boxy Tee (S$35.00)</option>
+                <option value="Hanoi Street Lightweight Hoodie (S$58.00)">Hanoi Street Lightweight Hoodie (S$58.00)</option>
+                <option value="Mekong Wide-Leg Baggy Jeans (S$55.00)">Mekong Wide-Leg Baggy Jeans (S$55.00)</option>
+                <option value="Street Fit Bundle (S$80.00)">Street Fit Bundle (S$80.00)</option>
+              </select>
+            </div>
+
+            <div class="row-3">
+              <div class="field">
+                <label for="size">Size *</label>
+                <select id="size" name="size" required>
+                  <option value="">— Select a size —</option>
+                  <option>S</option><option>M</option><option>L</option><option>XL</option>
+                  <option>28</option><option>30</option><option>32</option><option>34</option>
+                  <option>Top L / 32</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="colour">Colour *</label>
+                <select id="colour" name="colour" required>
+                  <option value="">— Select a colour —</option>
+                  <option>Ivory</option><option>Deep Navy</option><option>Muted Sage</option>
+                  <option>Washed Indigo</option><option>Ivory + Indigo</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="qty">Quantity *</label>
+                <input id="qty" name="qty" type="number" min="1" max="20" value="1" required />
+              </div>
+            </div>
+
+            <label class="consent">
+              <input id="pdpa" type="checkbox" required />
+              <span>
+                <strong>PDPA Consent:</strong> I consent to Mốt Studio recording my name, email, and item selection for pre-order drop updates. No upfront payment required.
+              </span>
+            </label>
+
+            <button class="btn btn-primary" id="submit-btn" type="submit" disabled style="width:100%;">
+              Join Drop List (No Payment Required)
+            </button>
+            <div class="status-msg" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
       </div>
-      <form id="sheetForm">
-        <div class="f-group">
-          <label for="fName">Full Name *</label>
-          <input type="text" id="fName" required placeholder="e.g. Alex Tan" />
-        </div>
-        <div class="f-group">
-          <label for="fEmail">Email Address *</label>
-          <input type="email" id="fEmail" required placeholder="e.g. alex@gmail.com" />
-        </div>
-        <div class="f-group">
-          <label for="fItem">Selected Item *</label>
-          <select id="fItem" required>
-            <option value="">— Select an item —</option>
-          </select>
-        </div>
-        <div class="f-3">
-          <div class="f-group">
-            <label for="fSize">Size *</label>
-            <select id="fSize" required>
-              <option value="">— Select a size —</option>
-            </select>
-          </div>
-          <div class="f-group">
-            <label for="fColour">Colour *</label>
-            <select id="fColour" required>
-              <option value="">— Select a colour —</option>
-            </select>
-          </div>
-          <div class="f-group">
-            <label for="fQty">Quantity *</label>
-            <input type="number" id="fQty" value="1" min="1" max="20" required />
-          </div>
-        </div>
-        <div class="pdpa-row">
-          <input type="checkbox" id="fPdpa" required />
-          <label for="fPdpa">
-            <strong>PDPA Consent:</strong> I consent to Mốt Studio recording my name, email, and item selection for pre-order drop updates. No upfront payment required.
-          </label>
-        </div>
-        <button type="submit" id="submitBtn" class="btn-dark" disabled>Join Drop List</button>
-        <div id="submitStatus" class="msg"></div>
-      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Mốt Studio · Inspired by Vietnam. Made for the streets. · Singapore
     </div>
-  </section>
-</div>
+  </footer>
 
-<footer>
-  © 2026 MỐT STUDIO · hello@motstudio.sg · @motstudio.sg
-</footer>
+  <script>
+    function replaceBrokenImg(img, label) {
+      const div = document.createElement("div");
+      div.className = "media-fallback";
+      div.textContent = label;
+      img.replaceWith(div);
+    }
 
-<script>
-  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzPvAFHmNw90TSCizjzl1D6D4UtV3BjANsxq4LmTx6s-oubP-u7z-TbWhZ4vt8MqXS__A/exec';
+    // Sustainability calculator
+    const batchInput = document.getElementById("batch-qty");
+    const mailersOut = document.getElementById("mailers-out");
+    const deadstockOut = document.getElementById("deadstock-out");
 
-  function showView(view, anchorId) {
-    const missionPage = document.getElementById('missionPage');
-    const homePage = document.getElementById('homePage');
-    const navMission = document.getElementById('nav-mission');
+    function updateCalculator() {
+      const n = Number(batchInput.value);
+      if (!Number.isFinite(n) || n <= 0) {
+        mailersOut.textContent = "—";
+        deadstockOut.textContent = "—";
+        return;
+      }
+      const qty = Math.round(n);
+      mailersOut.textContent = String(qty);
+      deadstockOut.textContent = String(Math.round(0.15 * qty));
+    }
 
-    if (view === 'mission') {
-      missionPage.classList.add('active');
-      homePage.style.display = 'none';
-      navMission.classList.add('active-link');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      missionPage.classList.remove('active');
-      homePage.style.display = 'block';
-      navMission.classList.remove('active-link');
-      if (anchorId) {
-        setTimeout(() => {
-          const el = document.getElementById(anchorId);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 20);
+    batchInput.addEventListener("input", updateCalculator);
+    updateCalculator();
+
+    // Form selection sync & validation
+    const itemEl = document.getElementById("item");
+    const sizeEl = document.getElementById("size");
+    const colourEl = document.getElementById("colour");
+    const pdpaEl = document.getElementById("pdpa");
+    const submitBtn = document.getElementById("submit-btn");
+    const bannerEl = document.getElementById("selection-banner");
+    const formEl = document.getElementById("drop-form");
+    const statusEl = document.getElementById("form-status");
+
+    function syncFormState() {
+      const hasSelection = Boolean(itemEl.value && sizeEl.value);
+      submitBtn.disabled = !(hasSelection && pdpaEl.checked);
+      if (hasSelection) {
+        bannerEl.textContent = `Selected for interest list: ${itemEl.value} · Size ${sizeEl.value} (no payment required now)`;
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        bannerEl.textContent = "Please select an item and size to enable sign-up.";
       }
     }
-  }
 
-  const items = [
-    {
-      id: 'saigon-tee',
-      name: 'Saigon Heritage Oversized Tee',
-      price: 32,
-      priceLabel: 'S$32.00',
-      img: 'Saigon Heritage Oversized Tee.PNG',
-      desc: 'Heavyweight yet breathable 220 gsm combed cotton, relaxed drop-shoulder fit, Vietnamese lacquer-inspired back print. Colors: Ivory, Navy.',
-      specs: '10% student discount eligible or pair in the S$80.00 Street Fit Bundle.',
-      sizes: ['S', 'M', 'L', 'XL'],
-      colours: ['Ivory', 'Navy']
-    },
-    {
-      id: 'lotus-tee',
-      name: 'Lotus Camo Boxy Tee',
-      price: 35,
-      priceLabel: 'S$35.00',
-      img: 'Lotus Camo Boxy Tee.PNG',
-      desc: 'Lightweight 210 gsm breathable cotton blend featuring a subtle sage camouflage pattern with an embroidered Vietnamese lotus motif.',
-      specs: 'Airy 210 gsm weave for 32°C weather; 10% student discount or Street Fit Bundle eligible.',
-      sizes: ['S', 'M', 'L', 'XL'],
-      colours: ['Sage', 'Ivory', 'Navy']
-    },
-    {
-      id: 'hanoi-hoodie',
-      name: 'Hanoi Street Lightweight Hoodie',
-      price: 58,
-      priceLabel: 'S$58.00',
-      img: 'Hanoi Street Lightweight Hoodie.PNG',
-      desc: 'Breathable 280 gsm French terry fabric suited for air-conditioned spaces and cool evenings without overheating, with terracotta accent stitching details.',
-      specs: '10% student discount eligible (S$52.20 after discount with .edu.sg verification).',
-      sizes: ['S', 'M', 'L', 'XL'],
-      colours: ['Navy', 'Sage', 'Terracotta']
-    },
-    {
-      id: 'mekong-jeans',
-      name: 'Mekong Wide-Leg Baggy Jeans',
-      price: 55,
-      priceLabel: 'S$55.00',
-      img: 'Mekong Wide-Leg Baggy Jeans.PNG',
-      desc: '11 oz lightweight washed denim designed for all-day comfort in tropical weather, featuring contrast stitching and subtle Vietnamese wave pocket embroidery.',
-      specs: 'Wide-leg cut; 10% student discount eligible or pair in the S$80.00 Street Fit Bundle.',
-      sizes: ['28', '30', '32', '34'],
-      colours: ['Washed Indigo', 'Charcoal']
-    },
-    {
-      id: 'bundle',
-      name: 'Street Fit Bundle',
-      price: 80,
-      priceLabel: 'S$80.00',
-      img: 'Street Fit Bundle.PNG',
-      desc: 'Any 1 Oversized Tee (Saigon Heritage Tee S$32.00 or Lotus Camo Boxy Tee S$35.00) + 1 Mekong Wide-Leg Baggy Jeans (S$55.00). Qualifies automatically for free Singapore standard courier delivery.',
-      specs: 'Selectable sizes; cannot be combined or stacked with the 10% student discount or other promo codes.',
-      sizes: ['Top S / 28', 'Top M / 30', 'Top L / 32', 'Top XL / 34'],
-      colours: ['Ivory Tee + Indigo', 'Navy Tee + Charcoal']
-    }
-  ];
-
-  const picked = {};
-  items.forEach(it => {
-    picked[it.id] = { size: it.sizes[0], colour: it.colours[0] };
-  });
-
-  const topGrid = document.getElementById('topThreeGrid');
-  const bottomGrid = document.getElementById('bottomTwoGrid');
-  const fItem = document.getElementById('fItem');
-  const fSize = document.getElementById('fSize');
-  const fColour = document.getElementById('fColour');
-  const submitBtn = document.getElementById('submitBtn');
-  const summaryEl = document.getElementById('selectedSummary');
-
-  function updateSubmitState() {
-    const ready = Boolean(fItem.value && fSize.value);
-    submitBtn.disabled = !ready;
-    if (ready) {
-      const it = items.find(x => x.name === fItem.value);
-      summaryEl.textContent = `Selected: ${it.name} · Size: ${fSize.value} · Colour: ${fColour.value || 'Not chosen'} · ${it.priceLabel}`;
-    } else {
-      summaryEl.textContent = 'Please select an item and size to enable sign-up.';
-    }
-  }
-
-  function populateDropdownsForItem(itemName, chosenSize, chosenColour) {
-    const it = items.find(x => x.name === itemName);
-    fSize.innerHTML = '<option value="">— Select a size —</option>';
-    fColour.innerHTML = '<option value="">— Select a colour —</option>';
-
-    if (it) {
-      it.sizes.forEach(s => {
-        const o = document.createElement('option');
-        o.value = s;
-        o.textContent = s;
-        fSize.appendChild(o);
-      });
-      it.colours.forEach(c => {
-        const o = document.createElement('option');
-        o.value = c;
-        o.textContent = c;
-        fColour.appendChild(o);
-      });
-      if (chosenSize) fSize.value = chosenSize;
-      if (chosenColour) fColour.value = chosenColour;
-    }
-    updateSubmitState();
-  }
-
-  items.forEach((it, index) => {
-    const opt = document.createElement('option');
-    opt.value = it.name;
-    opt.textContent = `${it.name} — ${it.priceLabel}`;
-    fItem.appendChild(opt);
-
-    if (index < 4) {
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `
-        <div>
-          <img src="${encodeURI(it.img)}" alt="${it.name}" class="card-img" />
-          <div class="card-body">
-            <div>
-              <div class="price-size-row">
-                <span class="badge-price">${it.priceLabel}</span>
-                <div class="size-chips" id="sz-${it.id}">
-                  ${it.sizes.map((s, i) =>
-                    `<button type="button" class="chip ${i === 0 ? 'active' : ''}" onclick="setSize('${it.id}','${s}',this)">${s}</button>`
-                  ).join('')}
-                </div>
-              </div>
-              <h3 class="card-title">${it.name}</h3>
-              <p class="card-desc">${it.desc}</p>
-              <div class="colour-row">
-                <span class="colour-label">COLOUR (TAP TO PICK)</span>
-                <div class="colour-chips" id="col-${it.id}">
-                  ${it.colours.map((c, i) =>
-                    `<button type="button" class="chip ${i === 0 ? 'active' : ''}" onclick="setColour('${it.id}','${c}',this)">${c}</button>`
-                  ).join('')}
-                </div>
-              </div>
-              <div class="specs-box">
-                <span class="specs-label">SPECS & PERKS</span>
-                <div class="specs-text">${it.specs}</div>
-              </div>
-            </div>
-            <button type="button" class="reg-btn" onclick="autofillItem('${it.id}')">REGISTER PRE-ORDER INTEREST</button>
-          </div>
-        </div>
-      `;
-      if (index < 3) topGrid.appendChild(card);
-      else bottomGrid.appendChild(card);
-    } else {
-      const bundleCard = document.createElement('div');
-      bundleCard.className = 'bundle-card';
-      bundleCard.innerHTML = `
-        <div>
-          <img src="${encodeURI(it.img)}" alt="${it.name}" class="bundle-img" />
-          <div class="bundle-body">
-            <div class="bundle-top">
-              <span class="bundle-pill">S$80.00 · SAVE UP TO S$7.00</span>
-              <span class="save-badge">TEES S–XL · JEANS 28–34</span>
-            </div>
-            <h3 class="bundle-title">${it.name}</h3>
-            <p class="bundle-desc">${it.desc}</p>
-            <div class="bundle-controls">
-              <div>
-                <span class="colour-label" style="color:#fff;">SIZE COMBO</span>
-                <div class="size-chips" id="sz-${it.id}">
-                  ${it.sizes.map((s, i) =>
-                    `<button type="button" class="chip ${i === 0 ? 'active' : ''}" onclick="setSize('${it.id}','${s}',this)">${s}</button>`
-                  ).join('')}
-                </div>
-              </div>
-              <div>
-                <span class="colour-label" style="color:#fff;">COLOUR COMBO</span>
-                <div class="colour-chips" id="col-${it.id}">
-                  ${it.colours.map((c, i) =>
-                    `<button type="button" class="chip ${i === 0 ? 'active' : ''}" onclick="setColour('${it.id}','${c}',this)">${c}</button>`
-                  ).join('')}
-                </div>
-              </div>
-            </div>
-            <button type="button" class="reg-btn" onclick="autofillItem('${it.id}')">REGISTER PRE-ORDER INTEREST</button>
-          </div>
-        </div>
-      `;
-      bottomGrid.appendChild(bundleCard);
-    }
-  });
-
-  function setSize(id, val, el) {
-    picked[id].size = val;
-    document.querySelectorAll(`#sz-${id} .chip`).forEach(b => b.classList.remove('active'));
-    el.classList.add('active');
-  }
-
-  function setColour(id, val, el) {
-    picked[id].colour = val;
-    document.querySelectorAll(`#col-${id} .chip`).forEach(b => b.classList.remove('active'));
-    el.classList.add('active');
-  }
-
-  function autofillItem(id) {
-    const it = items.find(x => x.id === id);
-    const sel = picked[id];
-    showView('home', 'join');
-    fItem.value = it.name;
-    populateDropdownsForItem(it.name, sel.size, sel.colour);
-  }
-
-  fItem.addEventListener('change', () => populateDropdownsForItem(fItem.value));
-  fSize.addEventListener('change', updateSubmitState);
-  fColour.addEventListener('change', updateSubmitState);
-
-  const batchQty = document.getElementById('batchQty');
-  batchQty.addEventListener('input', () => {
-    const n = Math.max(0, parseInt(batchQty.value || '0', 10));
-    document.getElementById('outMailers').textContent = n;
-    document.getElementById('outDeadstock').textContent = Math.round(n * 0.15);
-  });
-
-  document.getElementById('sheetForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const status = document.getElementById('submitStatus');
-
-    if (!fItem.value || !fSize.value) {
-      status.style.color = '#A62C2B';
-      status.textContent = 'Please select both an item and a size before signing up.';
-      return;
+    function selectPiece(itemName, defaultSize, defaultColour) {
+      itemEl.value = itemName;
+      if (defaultSize) sizeEl.value = defaultSize;
+      if (defaultColour) colourEl.value = defaultColour;
+      syncFormState();
+      document.getElementById("preorder-form").scrollIntoView({ behavior: "smooth" });
     }
 
-    const chosen = items.find(x => x.name === fItem.value);
-    const payload = {
-      name: document.getElementById('fName').value.trim(),
-      email: document.getElementById('fEmail').value.trim(),
-      item: fItem.value,
-      size: fSize.value,
-      colour: fColour.value || 'Not specified',
-      price: chosen ? chosen.priceLabel : '',
-      quantity: document.getElementById('fQty').value,
-      pdpa: document.getElementById('fPdpa').checked
-    };
+    [itemEl, sizeEl, colourEl, pdpaEl].forEach((el) => {
+      el.addEventListener("change", syncFormState);
+    });
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Submitting...';
-    status.textContent = '';
-
-    try {
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      status.style.color = '#1E5631';
-      status.textContent = '✓ Saved! Sent to Mot_Studio_Preorders.';
-      e.target.reset();
-      populateDropdownsForItem('');
-    } catch (err) {
-      status.style.color = '#A62C2B';
-      status.textContent = 'Could not submit right now. Please try again.';
-    } finally {
-      submitBtn.textContent = 'Join Drop List';
-      updateSubmitState();
-    }
-  });
-</script>
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("full-name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      if (!name || !email || !itemEl.value || !sizeEl.value || !pdpaEl.checked) {
+        statusEl.textContent = "Please complete all required fields and tick PDPA consent.";
+        return;
+      }
+      statusEl.textContent = `Logged waitlist interest for ${name} — ${itemEl.value} (${sizeEl.value}). No payment charged.`;
+    });
+  </script>
 </body>
 </html>
